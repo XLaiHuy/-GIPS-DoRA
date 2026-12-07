@@ -400,11 +400,14 @@ def generate_paper_figures(study_root: Path, stats_payload: Mapping[str, Any], r
     ax1.set_xticks(x1)
     ax1.set_xticklabels(labels_1, rotation=32, ha="right", fontsize=7.8)
     ax1.set_ylabel("Unseen OOD Mean Macro-F1 (9 LLMs)")
-    ax1.set_ylim(0.40, max(means_1, default=0.80) + 0.065)
+    top_1 = max((m + s for m, s in zip(means_1, stds_1)), default=0.80)
+    ax1.set_ylim(0.40, top_1 + 0.06)
     ax1.set_title("(a) 3-Tier Progression Across Backbones & Adapters")
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
-    for b, m in zip(bars, means_1):
-        ax1.text(b.get_x() + b.get_width() / 2.0, m + 0.008, f"{m:.3f}", ha="center", va="bottom", fontsize=7.2)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    for b, m, s in zip(bars, means_1, stds_1):
+        ax1.text(b.get_x() + b.get_width() / 2.0, m + s + 0.006, f"{m:.3f}", ha="center", va="bottom", fontsize=7.2)
 
     # Panel (b): Per-generator OOD Macro-F1 for flagship configs
     comp_specs = [
@@ -421,59 +424,134 @@ def generate_paper_figures(study_root: Path, stats_payload: Mapping[str, Any], r
         for cname, g, col, mk in comp_specs:
             if not g:
                 continue
-            ys = [float((g["per_generator"].get(gn) or {}).get("macro_f1", {}).get("mean", 0.0)) for gn in gens]
-            ax2.plot(gx, ys, marker=mk, linewidth=1.8, markersize=5.5, color=col, label=cname)
+            ys = []
+            for gn in gens:
+                entry = g["per_generator"].get(gn) or {}
+                metric_obj = entry.get("macro_f1") if isinstance(entry.get("macro_f1"), Mapping) else entry
+                ys.append(float((metric_obj or {}).get("mean", 0.0)))
+            ax2.plot(gx, ys, marker=mk, linewidth=1.9, markersize=6.0, markeredgecolor="white", markeredgewidth=0.7, color=col, label=cname)
         ax2.set_xticks(gx)
         ax2.set_xticklabels([gn.split("/", 1)[-1] for gn in gens], rotation=32, ha="right", fontsize=7.8)
         ax2.set_ylabel("Macro-F1 on Held-Out Generator")
+        ax2.set_ylim(0.46, 0.87)
         ax2.set_title("(b) Generalization Across All 9 Unseen Generator Families")
         ax2.grid(True, linestyle="--", alpha=0.35)
-        ax2.legend(loc="lower left", frameon=True, framealpha=0.9)
+        ax2.spines["top"].set_visible(False)
+        ax2.spines["right"].set_visible(False)
+        ax2.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=8.0)
     fig.tight_layout()
     _save_fig(fig, fig_dir, "fig1_tier_progression_and_ood")
     generated.append("fig1_tier_progression_and_ood")
 
     # --- Figure 2: Causal Mechanism (Post-Training Subspace Retention vs OOD F1) + Geometry Rank Sweep ---
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.7))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.9), gridspec_kw={"width_ratios": [1.22, 1.0]})
     xlmr_ret = [g for g in retention_payload["groups"] if g["tier"] == "xlmr_large" and g["unseen_mean_macro_f1_mean"] is not None]
     qwen_ret = [g for g in retention_payload["groups"] if g["tier"] == "qwen25_3b" and g["quantization"] == "bf16" and g["unseen_mean_macro_f1_mean"] is not None]
 
     def _short_mode(g):
         m = g["adapter_mode"]
         if m == "gips_dora_soft":
-            return f"GIPS-Soft({'d' if g['directional_gips'] else 'r'}/{'cos' if g['anchor_schedule']=='cosine' else 'c'}, λ={g['gips_reg_lambda']:g})"
+            lam = float(g["gips_reg_lambda"])
+            if not g["directional_gips"]:
+                return "No-Norm (raw)"
+            if abs(lam) < 1e-9:
+                return "GIPS-Soft (init only)"
+            if abs(lam - 0.5) < 1e-6:
+                return "GIPS-Soft (λ=0.5)"
+            return "GIPS-Soft (cos)" if g["anchor_schedule"] == "cosine" else "GIPS-Soft (const)"
         return {"gips_dora": "GIPS-Hard", "dora": "DoRA", "lora": "LoRA", "random_fixed_dora": "Random-Fixed"}[m]
 
-    for subset, col, mk, bname in ((xlmr_ret, "#D35400", "o", "XLM-R-large"), (qwen_ret, "#16A085", "s", "Qwen2.5-3B (BF16)")):
+    # Subtle regime shading in Panel (a)
+    ax1.axvspan(-6, 17, color="#FFF1F2", alpha=0.55, zorder=0)
+    ax1.axvspan(37, 105, color="#F0FDFA", alpha=0.55, zorder=0)
+    ax1.text(5.5, 0.7885, "Free PEFT Drift", ha="center", va="top", fontsize=7.4, color="#9F1239", fontweight="semibold")
+    ax1.text(71.0, 0.7885, "GIPS-Anchored Regime", ha="center", va="top", fontsize=7.4, color="#0F766E", fontweight="semibold")
+
+    # Collision-free label placements (x_text, y_text, ha) keyed by (tier, clean_label)
+    label_layout = {
+        ("xlmr_large", "Random-Fixed"): (2.5, 0.7805, "left"),
+        ("xlmr_large", "LoRA"): (18.5, 0.7730, "left"),
+        ("xlmr_large", "DoRA"): (18.5, 0.7620, "left"),
+        ("xlmr_large", "GIPS-Soft (init only)"): (27.5, 0.7835, "center"),
+        ("xlmr_large", "GIPS-Soft (λ=0.5)"): (63.5, 0.7848, "center"),
+        ("xlmr_large", "GIPS-Soft (const)"): (55.5, 0.7690, "left"),
+        ("xlmr_large", "No-Norm (raw)"): (21.0, 0.7540, "left"),
+        ("xlmr_large", "GIPS-Soft (cos)"): (55.5, 0.7575, "left"),
+        ("xlmr_large", "GIPS-Hard"): (95.5, 0.7835, "right"),
+        ("qwen25_3b", "LoRA"): (17.0, 0.7410, "left"),
+        ("qwen25_3b", "Random-Fixed"): (-3.0, 0.7205, "left"),
+        ("qwen25_3b", "DoRA"): (17.0, 0.7245, "left"),
+        ("qwen25_3b", "GIPS-Soft (cos)"): (57.5, 0.7415, "left"),
+        ("qwen25_3b", "GIPS-Hard"): (96.5, 0.7460, "right"),
+    }
+
+    for subset, col, mk, bname in ((xlmr_ret, "#D35400", "o", "XLM-R-large"), (qwen_ret, "#0F766E", "s", "Qwen2.5-3B (BF16)")):
         xs = [100.0 * g["retention_lowrank_mean"] for g in subset]
         ys = [float(g["unseen_mean_macro_f1_mean"]) for g in subset]
         xerr = [100.0 * g["retention_lowrank_std"] for g in subset]
         yerr = [float(g["unseen_mean_macro_f1_std"] or 0.0) for g in subset]
-        ax1.errorbar(xs, ys, xerr=xerr, yerr=yerr, fmt=mk, color=col, markersize=7, capsize=3, linestyle="none", label=bname)
+        ax1.errorbar(
+            xs, ys, xerr=xerr, yerr=yerr, fmt=mk, color=col,
+            markersize=7.5, markeredgecolor="white", markeredgewidth=0.9,
+            elinewidth=1.35, capsize=3, alpha=0.88, linestyle="none", label=bname, zorder=5,
+        )
         for x, y, g in zip(xs, ys, subset):
-            ax1.annotate(_short_mode(g), (x, y), textcoords="offset points", xytext=(4, 4), fontsize=7.0, color="#222222")
+            lbl = _short_mode(g)
+            tx, ty, ha = label_layout[(g["tier"], lbl)]
+            display_lbl = "GIPS-Soft" if (g["tier"] == "qwen25_3b" and lbl == "GIPS-Soft (cos)") else lbl
+            ax1.annotate(
+                display_lbl,
+                xy=(x, y),
+                xytext=(tx, ty),
+                textcoords="data",
+                ha=ha,
+                va="center",
+                fontsize=7.3,
+                color="#0F172A",
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.82),
+                arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.75, shrinkA=0, shrinkB=4),
+                zorder=6,
+            )
     ax1.set_xlabel("Post-Training Subspace Retention $\\mathcal{R}_{\\mathrm{lowrank}}(\\Delta W, Q_{\\mathrm{GIPS}})$ (%)")
     ax1.set_ylabel("Unseen OOD Mean Macro-F1")
     ax1.set_title("(a) Subspace Retention vs. Out-of-Distribution Generalization")
-    ax1.set_xlim(-5, 108)
-    ax1.grid(True, linestyle="--", alpha=0.35)
-    ax1.legend(loc="lower right", frameon=True)
+    ax1.set_xlim(-6, 113)
+    ax1.set_ylim(0.713, 0.790)
+    ax1.grid(True, linestyle="--", color="#CBD5E1", alpha=0.45, zorder=1)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=8.2)
 
     sw_x = _parse_geometry_sweep(study_root / "xlmr_large" / "geometry")
     sw_q = _parse_geometry_sweep(study_root / "qwen25_3b" / "geometry")
     if sw_x:
-        ax2.plot([r["rank"] for r in sw_x], [r["unseen_gain"] for r in sw_x], marker="o", linewidth=2.0, color="#D35400", label="XLM-R-large (d=1024) Unseen Gain")
+        ax2.plot(
+            [r["rank"] for r in sw_x], [r["unseen_gain"] for r in sw_x],
+            marker="o", markersize=7.5, markeredgecolor="white", markeredgewidth=0.9,
+            linewidth=2.2, color="#D35400", label="XLM-R-large (d=1024) Unseen Gain", zorder=4,
+        )
     if sw_q:
-        ax2.plot([r["rank"] for r in sw_q], [r["unseen_gain"] for r in sw_q], marker="s", linewidth=2.0, color="#16A085", label="Qwen2.5-3B (d=2048) Unseen Gain")
+        ax2.plot(
+            [r["rank"] for r in sw_q], [r["unseen_gain"] for r in sw_q],
+            marker="s", markersize=7.5, markeredgecolor="white", markeredgewidth=0.9,
+            linewidth=2.2, color="#0F766E", label="Qwen2.5-3B (d=2048) Unseen Gain", zorder=4,
+        )
     ax2.set_xticks([8, 16, 32])
+    ax2.set_xlim(6.5, 34.0)
+    ax2.set_ylim(0, 134)
     ax2.set_xlabel("Consensus Subspace Rank $r$")
     ax2.set_ylabel("Energy Enrichment Factor over Random ($\\times$)")
     ax2.set_title("(b) Cross-Generator Consensus Subspace Gain Across Ranks")
-    ax2.grid(True, linestyle="--", alpha=0.35)
-    for sw, col in ((sw_x, "#D35400"), (sw_q, "#16A085")):
-        for r in sw:
-            ax2.annotate(f"{r['unseen_gain']:.1f}×", (r["rank"], r["unseen_gain"]), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=7.8, color=col)
-    ax2.legend(loc="upper right", frameon=True)
+    ax2.grid(True, linestyle="--", color="#CBD5E1", alpha=0.45, zorder=1)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    qwen_offsets = {8: (8, 3, "left"), 16: (6, 7, "left"), 32: (0, 8, "center")}
+    for r in sw_x:
+        ax2.annotate(f"{r['unseen_gain']:.1f}×", (r["rank"], r["unseen_gain"]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8.0, fontweight="semibold", color="#D35400")
+    for r in sw_q:
+        dx, dy, ha = qwen_offsets.get(r["rank"], (0, 7, "center"))
+        ax2.annotate(f"{r['unseen_gain']:.1f}×", (r["rank"], r["unseen_gain"]), textcoords="offset points", xytext=(dx, dy), ha=ha, fontsize=8.0, fontweight="semibold", color="#0F766E")
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=8.0)
     fig.tight_layout()
     _save_fig(fig, fig_dir, "fig2_causal_ablation_and_subspace_retention")
     generated.append("fig2_causal_ablation_and_subspace_retention")
