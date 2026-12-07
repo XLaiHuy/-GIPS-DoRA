@@ -1,0 +1,413 @@
+{
+  "center": false,
+  "directional": true,
+  "hidden_dim": 2048,
+  "rank": 8,
+  "random_subspace_baseline": 0.00390625,
+  "random_principal_angle_baseline": {
+    "n_trials": 50,
+    "mean_deg": 87.01801887181128,
+    "std_deg": 0.24493905675435773,
+    "min_deg": 83.82373712260602,
+    "mean_cos_similarity": 0.051989739458475265
+  },
+  "seen_generators": {
+    "gpt-6-luna": {
+      "pair_count": 1794,
+      "supported_numerical_rank": 1794,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.2730553624632712,
+      "top_singular_values": [
+        18.67084503173828,
+        11.739834785461426,
+        8.842781066894531,
+        8.652580261230469,
+        7.566669940948486,
+        6.364323139190674,
+        5.593324184417725,
+        5.0814104080200195,
+        4.885912895202637,
+        4.366081714630127
+      ],
+      "top_rank_explained_variance": 0.4530382454395294,
+      "consensus_energy_ratio": 0.4387785153917518,
+      "gain_over_random": 112.32729994028846
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash": {
+      "pair_count": 1691,
+      "supported_numerical_rank": 1691,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.2027871311750906,
+      "top_singular_values": [
+        19.101036071777344,
+        10.762974739074707,
+        8.679621696472168,
+        8.470926284790039,
+        7.003097057342529,
+        6.237278938293457,
+        5.503005027770996,
+        4.8742241859436035,
+        4.547851085662842,
+        4.361109256744385
+      ],
+      "top_rank_explained_variance": 0.47793787717819214,
+      "consensus_energy_ratio": 0.47018019488544793,
+      "gain_over_random": 120.36612989067467
+    },
+    "meta-llama/Llama-3.3-70B-Instruct": {
+      "pair_count": 1581,
+      "supported_numerical_rank": 1581,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.3613364926670197,
+      "top_singular_values": [
+        21.594974517822266,
+        10.511466026306152,
+        9.850378036499023,
+        8.105782508850098,
+        6.26139497756958,
+        5.708616733551025,
+        4.746678352355957,
+        4.497389316558838,
+        4.326258182525635,
+        4.272301197052002
+      ],
+      "top_rank_explained_variance": 0.562110424041748,
+      "consensus_energy_ratio": 0.5506838413022777,
+      "gain_over_random": 140.97506337338308
+    },
+    "THUDM/glm-4-9b-chat": {
+      "pair_count": 1476,
+      "supported_numerical_rank": 1476,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.2697022776551752,
+      "top_singular_values": [
+        19.007457733154297,
+        10.030876159667969,
+        8.666190147399902,
+        7.998776912689209,
+        6.847929954528809,
+        5.918609619140625,
+        5.053104877471924,
+        4.621934413909912,
+        4.422945022583008,
+        4.138465404510498
+      ],
+      "top_rank_explained_variance": 0.5144111514091492,
+      "consensus_energy_ratio": 0.5017495472650424,
+      "gain_over_random": 128.44788409985085
+    },
+    "microsoft/phi-4": {
+      "pair_count": 1174,
+      "supported_numerical_rank": 1174,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.322385824100167,
+      "top_singular_values": [
+        19.077972412109375,
+        8.534482955932617,
+        7.3307576179504395,
+        6.659440040588379,
+        5.428271293640137,
+        4.684811115264893,
+        4.15643835067749,
+        3.93304705619812,
+        3.71628999710083,
+        3.504007577896118
+      ],
+      "top_rank_explained_variance": 0.5550618767738342,
+      "consensus_energy_ratio": 0.5456799455956183,
+      "gain_over_random": 139.69406607247828
+    }
+  },
+  "pairwise_principal_angles": {
+    "THUDM/glm-4-9b-chat__vs__deepseek-ai/DeepSeek-V4.1-Flash": {
+      "mean_principal_angle_deg": 17.119348526000977,
+      "min_principal_angle_deg": 4.145717620849609,
+      "max_principal_angle_deg": 52.89832305908203,
+      "mean_cos_similarity": 0.9229960441589355,
+      "angle_reduction_vs_random_deg": 69.8986703458103,
+      "z_score_vs_random": 285.3716809071803
+    },
+    "THUDM/glm-4-9b-chat__vs__gpt-6-luna": {
+      "mean_principal_angle_deg": 20.533166885375977,
+      "min_principal_angle_deg": 4.920398235321045,
+      "max_principal_angle_deg": 72.32970428466797,
+      "mean_cos_similarity": 0.8807165622711182,
+      "angle_reduction_vs_random_deg": 66.4848519864353,
+      "z_score_vs_random": 271.4342615155534
+    },
+    "THUDM/glm-4-9b-chat__vs__meta-llama/Llama-3.3-70B-Instruct": {
+      "mean_principal_angle_deg": 15.817526817321777,
+      "min_principal_angle_deg": 3.6381418704986572,
+      "max_principal_angle_deg": 45.92133712768555,
+      "mean_cos_similarity": 0.9365481734275818,
+      "angle_reduction_vs_random_deg": 71.2004920544895,
+      "z_score_vs_random": 290.686560967263
+    },
+    "THUDM/glm-4-9b-chat__vs__microsoft/phi-4": {
+      "mean_principal_angle_deg": 14.512596130371094,
+      "min_principal_angle_deg": 3.5922136306762695,
+      "max_principal_angle_deg": 38.30188751220703,
+      "mean_cos_similarity": 0.9494704008102417,
+      "angle_reduction_vs_random_deg": 72.50542274144019,
+      "z_score_vs_random": 296.0141338919002
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash__vs__gpt-6-luna": {
+      "mean_principal_angle_deg": 12.044258117675781,
+      "min_principal_angle_deg": 3.761766195297241,
+      "max_principal_angle_deg": 32.342376708984375,
+      "mean_cos_similarity": 0.9668157696723938,
+      "angle_reduction_vs_random_deg": 74.9737607541355,
+      "z_score_vs_random": 306.0914896448079
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash__vs__meta-llama/Llama-3.3-70B-Instruct": {
+      "mean_principal_angle_deg": 16.28388214111328,
+      "min_principal_angle_deg": 4.570547103881836,
+      "max_principal_angle_deg": 37.00443649291992,
+      "mean_cos_similarity": 0.93888258934021,
+      "angle_reduction_vs_random_deg": 70.734136730698,
+      "z_score_vs_random": 288.7825962424409
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash__vs__microsoft/phi-4": {
+      "mean_principal_angle_deg": 16.534313201904297,
+      "min_principal_angle_deg": 4.215935707092285,
+      "max_principal_angle_deg": 48.50754928588867,
+      "mean_cos_similarity": 0.9331232309341431,
+      "angle_reduction_vs_random_deg": 70.48370566990698,
+      "z_score_vs_random": 287.7601743220276
+    },
+    "gpt-6-luna__vs__meta-llama/Llama-3.3-70B-Instruct": {
+      "mean_principal_angle_deg": 19.528308868408203,
+      "min_principal_angle_deg": 5.441648960113525,
+      "max_principal_angle_deg": 60.32551193237305,
+      "mean_cos_similarity": 0.9012365341186523,
+      "angle_reduction_vs_random_deg": 67.48971000340308,
+      "z_score_vs_random": 275.5367432931962
+    },
+    "gpt-6-luna__vs__microsoft/phi-4": {
+      "mean_principal_angle_deg": 19.158878326416016,
+      "min_principal_angle_deg": 5.112741947174072,
+      "max_principal_angle_deg": 63.329734802246094,
+      "mean_cos_similarity": 0.901660680770874,
+      "angle_reduction_vs_random_deg": 67.85914054539526,
+      "z_score_vs_random": 277.04499823174064
+    },
+    "meta-llama/Llama-3.3-70B-Instruct__vs__microsoft/phi-4": {
+      "mean_principal_angle_deg": 14.67447280883789,
+      "min_principal_angle_deg": 3.4120259284973145,
+      "max_principal_angle_deg": 41.81066131591797,
+      "mean_cos_similarity": 0.9484043121337891,
+      "angle_reduction_vs_random_deg": 72.34354606297339,
+      "z_score_vs_random": 295.3532483613858
+    }
+  },
+  "unseen_generators": {
+    "anthropic/claude-haiku-5.5": {
+      "pair_count": 1387,
+      "supported_numerical_rank": 1387,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.362256782167946,
+      "top_singular_values": [
+        19.60466766357422,
+        9.54895305633545,
+        7.807537078857422,
+        6.961856365203857,
+        6.019280910491943,
+        5.184918403625488,
+        4.565358638763428,
+        4.2344512939453125,
+        4.0478692054748535,
+        3.7743330001831055
+      ],
+      "top_rank_explained_variance": 0.5098630785942078,
+      "consensus_energy_ratio": 0.4879296707741256,
+      "gain_over_random": 124.90999571817615
+    },
+    "gemini-3.5-flash-lite": {
+      "pair_count": 1363,
+      "supported_numerical_rank": 1363,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.4304925067178453,
+      "top_singular_values": [
+        18.32477378845215,
+        10.081482887268066,
+        8.826562881469727,
+        6.7349138259887695,
+        5.966327667236328,
+        5.0640692710876465,
+        4.6429362297058105,
+        4.263187408447266,
+        4.0095133781433105,
+        3.77846097946167
+      ],
+      "top_rank_explained_variance": 0.5034289360046387,
+      "consensus_energy_ratio": 0.46761919093265636,
+      "gain_over_random": 119.71051287876003
+    },
+    "google/gemma-4-31B-it": {
+      "pair_count": 1379,
+      "supported_numerical_rank": 1379,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.3150907886577963,
+      "top_singular_values": [
+        18.945491790771484,
+        9.680606842041016,
+        8.014575004577637,
+        6.706679821014404,
+        5.777421474456787,
+        5.003037929534912,
+        4.642996788024902,
+        4.2241010665893555,
+        3.9945662021636963,
+        3.7966151237487793
+      ],
+      "top_rank_explained_variance": 0.4897952079772949,
+      "consensus_energy_ratio": 0.46346726249606085,
+      "gain_over_random": 118.64761919899158
+    },
+    "Qwen/Qwen3.8-27B": {
+      "pair_count": 1428,
+      "supported_numerical_rank": 1428,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.3562819886392485,
+      "top_singular_values": [
+        18.454578399658203,
+        9.843655586242676,
+        8.58403491973877,
+        6.880575656890869,
+        5.655472278594971,
+        5.340317726135254,
+        4.915043354034424,
+        4.3464460372924805,
+        4.086200714111328,
+        3.9392991065979004
+      ],
+      "top_rank_explained_variance": 0.48424866795539856,
+      "consensus_energy_ratio": 0.4544605557338081,
+      "gain_over_random": 116.34190226785488
+    },
+    "MiniMaxAI/MiniMax-M3": {
+      "pair_count": 1352,
+      "supported_numerical_rank": 1352,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.4098005134752836,
+      "top_singular_values": [
+        20.00347900390625,
+        9.716004371643066,
+        7.743067264556885,
+        6.12224006652832,
+        5.323110103607178,
+        4.917893409729004,
+        4.809675216674805,
+        3.9037177562713623,
+        3.7685787677764893,
+        3.6258656978607178
+      ],
+      "top_rank_explained_variance": 0.5338367223739624,
+      "consensus_energy_ratio": 0.5087588587485131,
+      "gain_over_random": 130.24226783961936
+    },
+    "mistralai/mistral-small-2603": {
+      "pair_count": 1103,
+      "supported_numerical_rank": 1103,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.4882316549172272,
+      "top_singular_values": [
+        17.167444229125977,
+        9.61927318572998,
+        7.6187849044799805,
+        6.232873916625977,
+        4.93803596496582,
+        4.634988784790039,
+        4.231423854827881,
+        3.7681095600128174,
+        3.54551100730896,
+        3.4045658111572266
+      ],
+      "top_rank_explained_variance": 0.5214792490005493,
+      "consensus_energy_ratio": 0.49115609949540656,
+      "gain_over_random": 125.73596147082408
+    },
+    "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": {
+      "pair_count": 1258,
+      "supported_numerical_rank": 1258,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.2242486233195287,
+      "top_singular_values": [
+        14.82702350616455,
+        10.867072105407715,
+        7.804533958435059,
+        6.921861171722412,
+        5.323510646820068,
+        5.081399917602539,
+        4.702958106994629,
+        4.291681289672852,
+        3.971750020980835,
+        3.824995279312134
+      ],
+      "top_rank_explained_variance": 0.44342708587646484,
+      "consensus_energy_ratio": 0.41513843793688243,
+      "gain_over_random": 106.2754401118419
+    },
+    "moonshotai/Kimi-K2.6": {
+      "pair_count": 1280,
+      "supported_numerical_rank": 1280,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.272228592810484,
+      "top_singular_values": [
+        16.144466400146484,
+        10.28596305847168,
+        7.992987632751465,
+        6.682557582855225,
+        5.528289318084717,
+        5.229331016540527,
+        4.843307018280029,
+        4.368668079376221,
+        3.9087283611297607,
+        3.692427396774292
+      ],
+      "top_rank_explained_variance": 0.4699152410030365,
+      "consensus_energy_ratio": 0.442354454857566,
+      "gain_over_random": 113.2427404435369
+    },
+    "poolside/laguna-xs-2.1": {
+      "pair_count": 1251,
+      "supported_numerical_rank": 1251,
+      "zero_row_fraction": 0.0,
+      "damping_tau": 1.349058518170426,
+      "top_singular_values": [
+        17.31627655029297,
+        8.750551223754883,
+        8.275885581970215,
+        6.466465950012207,
+        5.496044635772705,
+        4.909097671508789,
+        4.730303764343262,
+        4.467205047607422,
+        4.010644912719727,
+        3.6982319355010986
+      ],
+      "top_rank_explained_variance": 0.4938470423221588,
+      "consensus_energy_ratio": 0.4618734645709234,
+      "gain_over_random": 118.23960693015638
+    }
+  },
+  "encoder_model": "Qwen/Qwen2.5-3B",
+  "seen_models_requested": [
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "gpt-6-luna",
+    "THUDM/glm-4-9b-chat",
+    "microsoft/phi-4"
+  ],
+  "unseen_models_requested": [
+    "google/gemma-4-31B-it",
+    "Qwen/Qwen3.8-27B",
+    "anthropic/claude-haiku-5.5",
+    "gemini-3.5-flash-lite",
+    "mistralai/mistral-small-2603",
+    "MiniMaxAI/MiniMax-M3",
+    "poolside/laguna-xs-2.1",
+    "moonshotai/Kimi-K2.6",
+    "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B"
+  ]
+}

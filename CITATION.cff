@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use GIPS-DoRA or the Vietnamese Academic AI-Text Provenance & Hybrid Benchmark, please cite this software and dataset release."
+title: "GIPS-DoRA: Generator-Invariant Provenance Subspace Guided Weight-Decomposed Low-Rank Adaptation for Sentence-Level Vietnamese AI-Text Detection and Hybrid Segmentation"
+type: software
+authors:
+  - alias: XLaiHuy
+repository-code: "https://github.com/XLaiHuy/-GIPS-DoRA"
+url: "https://github.com/XLaiHuy/-GIPS-DoRA"
+license: MIT
+keywords:
+  - ai-generated-text-detection
+  - vietnamese-nlp
+  - dora
+  - peft
+  - subspace-projection
+  - boundary-segmentation
+  - crf
+version: "1.0.0"
+date-released: "2026-12-07"

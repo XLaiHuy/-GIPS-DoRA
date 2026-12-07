@@ -1,0 +1,106 @@
+# ==========================================
+# 1. Secrets & Credentials (Never commit)
+# ==========================================
+.env
+.env.*
+!.env.example
+*auth.json
+!*auth.example.json
+ou_auth.json
+library_auth.json
+
+# ==========================================
+# 2. Python & Virtual Environments
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.venv-human-v3/
+.cache/
+ENV/
+.pytest_cache/
+
+# ==========================================
+# 3. Scratch, IDE & Temporary Logs
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+tmp/
+scratch/
+.superpowers/
+*.log
+
+# ==========================================
+# 4. Raw / Processed Corpora & Large Binaries
+# (Hosted separately on Kaggle / GitHub Releases)
+# ==========================================
+data/
+human_corpus_v2/
+human_runtime_v2/
+human_dataset_pipeline/
+human_written_dataset_*/
+human_v3*/
+ai_counterfactual_dataset_v1/
+counterfactual_pipeline/
+pipeline_tien_xu_ly/
+Dataset_open_licensed_articles/
+DATASET_CNTT_SAU_PREPROCESS/
+Dataset_khoaluan/
+archive/
+archive_builds/
+references/
+
+# Heavy outputs, release bundles, checkpoints & archives
+outputs/
+release_bundles/
+kaggle_pilot*_reports/
+reports/
+*.pt
+*.pth
+*.zip
+*.sqlite3
+*.docx
+*.PDF
+
+# Ignore miscellaneous PDFs (e.g. raw theses), EXCEPT vector paper figures!
+*.pdf
+!figures/
+!figures/architecture/
+!figures/results/
+!figures/**/*.pdf
+!figures/*/*.pdf
+
+# ==========================================
+# 5. Internal Workspace Scratch & Legacy Audits
+# (Excluded from public release branch `main`)
+# ==========================================
+.agents/
+BOTTLENECK_ANALYSIS_REPORT.md
+COMPREHENSIVE_AUDIT_REPORT.md
+TEST_INFRA.md
+TEST_READY.md
+config_local.json
+run_extraction.sh
+verify_env.py
+docs/superpowers/
+docs/API_SETUP.md
+docs/audit_report_and_literature_grounding.md
+docs/dataset_human_written_plan.md
+docs/HUMAN_V80_RELEASE_AUDIT_2026-10-07.md
+docs/HUMAN_V85_CANDIDATE_AUDIT_2026-10-07.md
+docs/IMPLEMENTATION_AUDIT.md
+docs/overall_architect.md
+docs/pp_tien_xu_ly.md
+docs/rd_roadmap_stages_3_5.md
+docs/TRAINING_PIPELINE.md

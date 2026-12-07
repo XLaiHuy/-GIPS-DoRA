@@ -1,0 +1,5388 @@
+{
+  "evaluation_protocol_version": 2,
+  "probability_mode": "calibrated_svm",
+  "checkpoint": "tfidf_svm_s42",
+  "checkpoint_sha256": null,
+  "experiment_signature": null,
+  "split": "test",
+  "encoder_model": "tfidf_svm",
+  "truncated_examples": 0,
+  "sentence_coverage": {
+    "evaluated_sentences": 166639,
+    "total_split_sentences": 166639,
+    "coverage_ratio": 1.0,
+    "truncated_examples": 0
+  },
+  "data_manifest": {
+    "class_counts": {
+      "train": {
+        "H": 81235,
+        "P": 29483,
+        "G": 35726
+      },
+      "dev": {
+        "H": 26436,
+        "P": 14240,
+        "G": 18786
+      },
+      "test": {
+        "H": 68477,
+        "P": 43087,
+        "G": 55075
+      }
+    },
+    "counterfactual_records_loaded": 23369,
+    "hybrid_sequences_loaded": 53976,
+    "mock_records_excluded": 0,
+    "counterfactual_models_by_split": {
+      "train": [
+        "THUDM/glm-4-9b-chat",
+        "deepseek-ai/DeepSeek-V4.1-Flash",
+        "gpt-6-luna",
+        "meta-llama/Llama-3.3-70B-Instruct",
+        "microsoft/phi-4"
+      ],
+      "dev": [
+        "THUDM/glm-4-9b-chat",
+        "deepseek-ai/DeepSeek-V4.1-Flash",
+        "gpt-6-luna",
+        "meta-llama/Llama-3.3-70B-Instruct",
+        "microsoft/phi-4"
+      ],
+      "test": [
+        "MiniMaxAI/MiniMax-M3",
+        "Qwen/Qwen3.8-27B",
+        "anthropic/claude-haiku-5.5",
+        "gemini-3.5-flash-lite",
+        "google/gemma-4-31B-it",
+        "mistralai/mistral-small-2603",
+        "moonshotai/Kimi-K2.6",
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "poolside/laguna-xs-2.1"
+      ]
+    },
+    "generator_heldout_test": true,
+    "selected_train_generator_models": [
+      "THUDM/glm-4-9b-chat",
+      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "gpt-6-luna",
+      "meta-llama/Llama-3.3-70B-Instruct",
+      "microsoft/phi-4"
+    ],
+    "selected_test_generator_models": [
+      "MiniMaxAI/MiniMax-M3",
+      "Qwen/Qwen3.8-27B",
+      "anthropic/claude-haiku-5.5",
+      "gemini-3.5-flash-lite",
+      "google/gemma-4-31B-it",
+      "mistralai/mistral-small-2603",
+      "moonshotai/Kimi-K2.6",
+      "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+      "poolside/laguna-xs-2.1"
+    ],
+    "counterfactual_files": [
+      "data/counterfactual_stage2_v2/counterfactual_records_dedup.jsonl"
+    ],
+    "hybrid_files": [
+      "data/hybrid_stage2_v4/hybrid_sequences.jsonl"
+    ]
+  },
+  "overall": {
+    "accuracy": 0.5780519566247997,
+    "macro_f1": 0.47955222967923866,
+    "f1_H": 0.684824985619634,
+    "f1_P": 0.16213054667394525,
+    "f1_G": 0.5917011567441367,
+    "auroc": 0.8075360191214236,
+    "auprc": 0.8659710868068289,
+    "sequence_count": 40897,
+    "sentence_count": 166639,
+    "confusion_matrix": [
+      [
+        64290,
+        771,
+        3416
+      ],
+      [
+        31068,
+        4158,
+        7861
+      ],
+      [
+        23921,
+        3276,
+        27878
+      ]
+    ]
+  },
+  "calibration_and_safety": {
+    "sentence_count": 166639,
+    "multiclass_ece_15bin": 0.22046907929765477,
+    "viterbi_ece_15bin": 0.22046907929765477,
+    "multiclass_brier": 0.6283212653354662,
+    "binary_ai_ece_15bin": 0.23932032647206805,
+    "binary_ai_brier": 0.24380661186956484,
+    "reliability_bins_binary_ai": [
+      {
+        "bin_idx": 0,
+        "low": 0.0,
+        "high": 0.06666666666666667,
+        "count": 41193,
+        "mean_pred_ai": 0.03026441528109725,
+        "empirical_ai_rate": 0.2564998907581385
+      },
+      {
+        "bin_idx": 1,
+        "low": 0.06666666666666667,
+        "high": 0.13333333333333333,
+        "count": 21604,
+        "mean_pred_ai": 0.09694537614229917,
+        "empirical_ai_rate": 0.4327439363080911
+      },
+      {
+        "bin_idx": 2,
+        "low": 0.13333333333333333,
+        "high": 0.2,
+        "count": 15570,
+        "mean_pred_ai": 0.1647932347244312,
+        "empirical_ai_rate": 0.47861271676300576
+      },
+      {
+        "bin_idx": 3,
+        "low": 0.2,
+        "high": 0.26666666666666666,
+        "count": 11071,
+        "mean_pred_ai": 0.23222691013052466,
+        "empirical_ai_rate": 0.5818805889260229
+      },
+      {
+        "bin_idx": 4,
+        "low": 0.26666666666666666,
+        "high": 0.3333333333333333,
+        "count": 9491,
+        "mean_pred_ai": 0.29919702703998946,
+        "empirical_ai_rate": 0.6131071541460331
+      },
+      {
+        "bin_idx": 5,
+        "low": 0.3333333333333333,
+        "high": 0.4,
+        "count": 7693,
+        "mean_pred_ai": 0.3666243936148379,
+        "empirical_ai_rate": 0.7177953984141427
+      },
+      {
+        "bin_idx": 6,
+        "low": 0.4,
+        "high": 0.4666666666666667,
+        "count": 6452,
+        "mean_pred_ai": 0.43227142973884297,
+        "empirical_ai_rate": 0.7797582145071296
+      },
+      {
+        "bin_idx": 7,
+        "low": 0.4666666666666667,
+        "high": 0.5333333333333333,
+        "count": 6146,
+        "mean_pred_ai": 0.5006306895529544,
+        "empirical_ai_rate": 0.7427595183859421
+      },
+      {
+        "bin_idx": 8,
+        "low": 0.5333333333333333,
+        "high": 0.6,
+        "count": 5427,
+        "mean_pred_ai": 0.5667788294328115,
+        "empirical_ai_rate": 0.8424543946932007
+      },
+      {
+        "bin_idx": 9,
+        "low": 0.6,
+        "high": 0.6666666666666666,
+        "count": 5474,
+        "mean_pred_ai": 0.6329696857613056,
+        "empirical_ai_rate": 0.8383266350018268
+      },
+      {
+        "bin_idx": 10,
+        "low": 0.6666666666666666,
+        "high": 0.7333333333333333,
+        "count": 5403,
+        "mean_pred_ai": 0.6996161318012363,
+        "empirical_ai_rate": 0.8523042754025542
+      },
+      {
+        "bin_idx": 11,
+        "low": 0.7333333333333333,
+        "high": 0.8,
+        "count": 5328,
+        "mean_pred_ai": 0.766792837119058,
+        "empirical_ai_rate": 0.8708708708708709
+      },
+      {
+        "bin_idx": 12,
+        "low": 0.8,
+        "high": 0.8666666666666667,
+        "count": 5396,
+        "mean_pred_ai": 0.8336919753735755,
+        "empirical_ai_rate": 0.9457005189028911
+      },
+      {
+        "bin_idx": 13,
+        "low": 0.8666666666666667,
+        "high": 0.9333333333333333,
+        "count": 6710,
+        "mean_pred_ai": 0.9014242957021944,
+        "empirical_ai_rate": 0.9704918032786886
+      },
+      {
+        "bin_idx": 14,
+        "low": 0.9333333333333333,
+        "high": 1.0,
+        "count": 13681,
+        "mean_pred_ai": 0.9739450005344614,
+        "empirical_ai_rate": 0.9790950953877641
+      }
+    ],
+    "low_fpr_operating_points": {
+      "fpr_1pct": {
+        "target_human_fpr": 0.01,
+        "threshold": 0.8352569073840912,
+        "actual_human_fpr": 0.009934332379188416,
+        "all_sentences_human_fpr": 0.009200169399944507,
+        "overall_ai_tpr": 0.2278885923269697,
+        "non_hybrid_ai_tpr": 0.22800653001995283,
+        "by_generator_tpr": {
+          "MiniMaxAI/MiniMax-M3": 0.23029682702149437,
+          "Qwen/Qwen3.8-27B": 0.23164556962025318,
+          "anthropic/claude-haiku-5.5": 0.2502724300762804,
+          "gemini-3.5-flash-lite": 0.22830792396009789,
+          "google/gemma-4-31B-it": 0.1955362433339917,
+          "mistralai/mistral-small-2603": 0.28213977566867987,
+          "moonshotai/Kimi-K2.6": 0.21406660823838738,
+          "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": 0.17058823529411765,
+          "poolside/laguna-xs-2.1": 0.24033576319858627
+        },
+        "by_tier_tpr": {
+          "p_light": 0.026732046820626385,
+          "p_medium": 0.09371940131486921,
+          "p_heavy": 0.24525344016721826,
+          "g_independent": 0.31371524987947935
+        }
+      },
+      "fpr_5pct": {
+        "target_human_fpr": 0.05,
+        "threshold": 0.581191567965028,
+        "actual_human_fpr": 0.04984004041084358,
+        "all_sentences_human_fpr": 0.049286621785417,
+        "overall_ai_tpr": 0.4088853120352071,
+        "non_hybrid_ai_tpr": 0.405450752766189,
+        "by_generator_tpr": {
+          "MiniMaxAI/MiniMax-M3": 0.4,
+          "Qwen/Qwen3.8-27B": 0.4115732368896926,
+          "anthropic/claude-haiku-5.5": 0.43062114057391937,
+          "gemini-3.5-flash-lite": 0.4150197628458498,
+          "google/gemma-4-31B-it": 0.38060438475212327,
+          "mistralai/mistral-small-2603": 0.46937014667817084,
+          "moonshotai/Kimi-K2.6": 0.4020595968448729,
+          "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": 0.3352941176470588,
+          "poolside/laguna-xs-2.1": 0.390987408880053
+        },
+        "by_tier_tpr": {
+          "p_light": 0.08114520721290731,
+          "p_medium": 0.22772415722478667,
+          "p_heavy": 0.44034140393659643,
+          "g_independent": 0.5308131126466334
+        }
+      }
+    },
+    "selective_abstention": [
+      {
+        "target_coverage": 1.0,
+        "actual_coverage": 1.0,
+        "kept_sentences": 166639,
+        "min_kept_confidence": 0.3357582344878574,
+        "macro_f1": 0.47955222967923866,
+        "accuracy": 0.5780519566247997,
+        "human_false_accusation_rate": 0.06114461790090103,
+        "overall_false_accusation_risk": 0.025126170944376768
+      },
+      {
+        "target_coverage": 0.95,
+        "actual_coverage": 0.9499996999501917,
+        "kept_sentences": 158307,
+        "min_kept_confidence": 0.5057274499199366,
+        "macro_f1": 0.4804559699193125,
+        "accuracy": 0.5882304635928923,
+        "human_false_accusation_rate": 0.05372418109743376,
+        "overall_false_accusation_risk": 0.02277220843045475
+      },
+      {
+        "target_coverage": 0.9,
+        "actual_coverage": 0.8999993999003835,
+        "kept_sentences": 149975,
+        "min_kept_confidence": 0.5506184941419442,
+        "macro_f1": 0.48054593725882294,
+        "accuracy": 0.5980463410568428,
+        "human_false_accusation_rate": 0.04644954618259477,
+        "overall_false_accusation_risk": 0.02030338389731622
+      },
+      {
+        "target_coverage": 0.85,
+        "actual_coverage": 0.8499990998505752,
+        "kept_sentences": 141643,
+        "min_kept_confidence": 0.5945677861503103,
+        "macro_f1": 0.48391242408803364,
+        "accuracy": 0.6104149163742649,
+        "human_false_accusation_rate": 0.037872632960439974,
+        "overall_false_accusation_risk": 0.017113447187647818
+      },
+      {
+        "target_coverage": 0.8,
+        "actual_coverage": 0.7999987998007669,
+        "kept_sentences": 133311,
+        "min_kept_confidence": 0.6343784973317231,
+        "macro_f1": 0.486772965389812,
+        "accuracy": 0.6223417422418255,
+        "human_false_accusation_rate": 0.03019426695208511,
+        "overall_false_accusation_risk": 0.01407235711981757
+      },
+      {
+        "target_coverage": 0.7,
+        "actual_coverage": 0.6999981997011504,
+        "kept_sentences": 116647,
+        "min_kept_confidence": 0.7105693605061066,
+        "macro_f1": 0.4948176388838794,
+        "accuracy": 0.6478949308597735,
+        "human_false_accusation_rate": 0.015877398867872428,
+        "overall_false_accusation_risk": 0.007887043815957548
+      }
+    ]
+  },
+  "per_generator_ood": {
+    "MiniMaxAI/MiniMax-M3": {
+      "accuracy": 0.6602919438285292,
+      "macro_f1": 0.5019288459802939,
+      "f1_H": 0.7783927695649128,
+      "f1_P": 0.14040561622464898,
+      "f1_G": 0.5869881521513199,
+      "auroc": 0.7855678414615461,
+      "auprc": 0.784412970637243,
+      "sequence_count": 3020,
+      "sentence_count": 10824,
+      "pg_sentence_count": 4885,
+      "pg_exact_recall": 0.3258955987717503,
+      "pg_binary_ai_recall": 0.43111566018423747
+    },
+    "Qwen/Qwen3.8-27B": {
+      "accuracy": 0.6425146045862761,
+      "macro_f1": 0.499845711252542,
+      "f1_H": 0.7628922612099155,
+      "f1_P": 0.17708709794000724,
+      "f1_G": 0.5595577746077033,
+      "auroc": 0.8089818824109003,
+      "auprc": 0.8164723983064859,
+      "sequence_count": 3096,
+      "sentence_count": 11469,
+      "pg_sentence_count": 5530,
+      "pg_exact_recall": 0.32802893309222425,
+      "pg_binary_ai_recall": 0.4450271247739602
+    },
+    "anthropic/claude-haiku-5.5": {
+      "accuracy": 0.6585408475316732,
+      "macro_f1": 0.5067234154885362,
+      "f1_H": 0.7676362882608996,
+      "f1_P": 0.13801261829652997,
+      "f1_G": 0.6145213399081789,
+      "auroc": 0.8118418719629712,
+      "auprc": 0.8209856631044266,
+      "sequence_count": 3055,
+      "sentence_count": 11445,
+      "pg_sentence_count": 5506,
+      "pg_exact_recall": 0.3599709407918634,
+      "pg_binary_ai_recall": 0.4589538685070832
+    },
+    "gemini-3.5-flash-lite": {
+      "accuracy": 0.6572164948453608,
+      "macro_f1": 0.5137846220785477,
+      "f1_H": 0.7704042715484363,
+      "f1_P": 0.17455621301775148,
+      "f1_G": 0.5963933816694553,
+      "auroc": 0.8098967585852365,
+      "auprc": 0.8130686093309198,
+      "sequence_count": 3031,
+      "sentence_count": 11252,
+      "pg_sentence_count": 5313,
+      "pg_exact_recall": 0.3463203463203463,
+      "pg_binary_ai_recall": 0.44908714473931866
+    },
+    "google/gemma-4-31B-it": {
+      "accuracy": 0.6414288311216143,
+      "macro_f1": 0.4847966313952763,
+      "f1_H": 0.7685390149418926,
+      "f1_P": 0.15639097744360902,
+      "f1_G": 0.5294599018003273,
+      "auroc": 0.80526364606763,
+      "auprc": 0.7950517145961892,
+      "sequence_count": 3047,
+      "sentence_count": 11002,
+      "pg_sentence_count": 5063,
+      "pg_exact_recall": 0.29666205806833895,
+      "pg_binary_ai_recall": 0.41497136085324904
+    },
+    "mistralai/mistral-small-2603": {
+      "accuracy": 0.6776359338061466,
+      "macro_f1": 0.5236201069383823,
+      "f1_H": 0.8021660649819494,
+      "f1_P": 0.16821734276144398,
+      "f1_G": 0.6004769130717538,
+      "auroc": 0.8367855226729153,
+      "auprc": 0.8237378558578683,
+      "sequence_count": 2771,
+      "sentence_count": 10575,
+      "pg_sentence_count": 4636,
+      "pg_exact_recall": 0.34749784296807595,
+      "pg_binary_ai_recall": 0.4918032786885246
+    },
+    "moonshotai/Kimi-K2.6": {
+      "accuracy": 0.6694277825383224,
+      "macro_f1": 0.5077238165018201,
+      "f1_H": 0.7888944117020521,
+      "f1_P": 0.1524341580207502,
+      "f1_G": 0.5818428797826579,
+      "auroc": 0.7923542799058911,
+      "auprc": 0.7772420593955598,
+      "sequence_count": 2948,
+      "sentence_count": 10503,
+      "pg_sentence_count": 4564,
+      "pg_exact_recall": 0.32340052585451357,
+      "pg_binary_ai_recall": 0.4327344434706398
+    },
+    "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": {
+      "accuracy": 0.6593472402435373,
+      "macro_f1": 0.47427047468610667,
+      "f1_H": 0.7890625,
+      "f1_P": 0.13668763102725368,
+      "f1_G": 0.49706129303106633,
+      "auroc": 0.7783538895436941,
+      "auprc": 0.7300192074233754,
+      "sequence_count": 2926,
+      "sentence_count": 10019,
+      "pg_sentence_count": 4080,
+      "pg_exact_recall": 0.25759803921568625,
+      "pg_binary_ai_recall": 0.36617647058823527
+    },
+    "poolside/laguna-xs-2.1": {
+      "accuracy": 0.6742786164723867,
+      "macro_f1": 0.5082831807094924,
+      "f1_H": 0.7866043613707165,
+      "f1_P": 0.11886091621956253,
+      "f1_G": 0.6193842645381984,
+      "auroc": 0.7796134271804581,
+      "auprc": 0.768645241600978,
+      "sequence_count": 2919,
+      "sentence_count": 10466,
+      "pg_sentence_count": 4527,
+      "pg_exact_recall": 0.3317870554451071,
+      "pg_binary_ai_recall": 0.41904130770929976
+    }
+  },
+  "per_generator_summary": {
+    "accuracy": {
+      "mean": 0.6600758105526496,
+      "std": 0.01185445123930415
+    },
+    "macro_f1": {
+      "mean": 0.5023307561145552,
+      "std": 0.014021417437197118
+    },
+    "f1_H": {
+      "mean": 0.7793991048423083,
+      "std": 0.01231301607571298
+    },
+    "f1_P": {
+      "mean": 0.1514058412168397,
+      "std": 0.01849980026489695
+    },
+    "f1_G": {
+      "mean": 0.576187322284518,
+      "std": 0.0383018816285748
+    },
+    "auroc": {
+      "mean": 0.8009621244212493,
+      "std": 0.017771106876056066
+    },
+    "auprc": {
+      "mean": 0.7921817466947828,
+      "std": 0.028985980571139203
+    },
+    "pg_exact_recall": {
+      "mean": 0.324129037836434,
+      "std": 0.02902395920610148
+    },
+    "pg_binary_ai_recall": {
+      "mean": 0.4343234066127276,
+      "std": 0.0325029852397159
+    }
+  },
+  "per_generator_matched_support": {
+    "MiniMaxAI/MiniMax-M3": {
+      "accuracy": 0.741229102896162,
+      "macro_f1": 0.5061147993918893,
+      "f1_H": 0.8536960196711234,
+      "f1_P": 0.13114754098360656,
+      "f1_G": 0.533500837520938,
+      "auroc": 0.7752508955199782,
+      "auprc": 0.666227418379979,
+      "sequence_count": 2395,
+      "sentence_count": 8494,
+      "pg_sentence_count": 2555,
+      "pg_exact_recall": 0.2900195694716243
+    },
+    "Qwen/Qwen3.8-27B": {
+      "accuracy": 0.7386429314530112,
+      "macro_f1": 0.5158142025130416,
+      "f1_H": 0.8536960196711234,
+      "f1_P": 0.180564263322884,
+      "f1_G": 0.5131823245451169,
+      "auroc": 0.8084115747066661,
+      "auprc": 0.7095538120541871,
+      "sequence_count": 2395,
+      "sentence_count": 8651,
+      "pg_sentence_count": 2712,
+      "pg_exact_recall": 0.30789085545722716
+    },
+    "anthropic/claude-haiku-5.5": {
+      "accuracy": 0.7404911479154769,
+      "macro_f1": 0.5200104655472856,
+      "f1_H": 0.8499082007343941,
+      "f1_P": 0.140485312899106,
+      "f1_G": 0.5696378830083565,
+      "auroc": 0.8070785825399134,
+      "auprc": 0.7148744815555498,
+      "sequence_count": 2395,
+      "sentence_count": 8755,
+      "pg_sentence_count": 2816,
+      "pg_exact_recall": 0.32954545454545453
+    },
+    "gemini-3.5-flash-lite": {
+      "accuracy": 0.7383413737652194,
+      "macro_f1": 0.518606029542345,
+      "f1_H": 0.8497781857121004,
+      "f1_P": 0.15650030807147258,
+      "f1_G": 0.5495395948434623,
+      "auroc": 0.8011470733081838,
+      "auprc": 0.7035574580727071,
+      "sequence_count": 2395,
+      "sentence_count": 8706,
+      "pg_sentence_count": 2767,
+      "pg_exact_recall": 0.315504156125768
+    },
+    "google/gemma-4-31B-it": {
+      "accuracy": 0.7336612789880534,
+      "macro_f1": 0.496595666063343,
+      "f1_H": 0.8528440930375374,
+      "f1_P": 0.16079158936301793,
+      "f1_G": 0.4761513157894737,
+      "auroc": 0.8026918340825713,
+      "auprc": 0.6836290966702578,
+      "sequence_count": 2395,
+      "sentence_count": 8538,
+      "pg_sentence_count": 2599,
+      "pg_exact_recall": 0.2727972297037322
+    },
+    "mistralai/mistral-small-2603": {
+      "accuracy": 0.7333927775300936,
+      "macro_f1": 0.5284480694154388,
+      "f1_H": 0.8510801286961851,
+      "f1_P": 0.1623697202413604,
+      "f1_G": 0.5718943593087707,
+      "auroc": 0.8327083120639569,
+      "auprc": 0.7613989489754409,
+      "sequence_count": 2395,
+      "sentence_count": 8972,
+      "pg_sentence_count": 3033,
+      "pg_exact_recall": 0.33794922518958126
+    },
+    "moonshotai/Kimi-K2.6": {
+      "accuracy": 0.7427425064904414,
+      "macro_f1": 0.5074554307817715,
+      "f1_H": 0.8544839255499154,
+      "f1_P": 0.13656668793873644,
+      "f1_G": 0.5313156788566624,
+      "auroc": 0.7830473721493967,
+      "auprc": 0.665249238082392,
+      "sequence_count": 2395,
+      "sentence_count": 8474,
+      "pg_sentence_count": 2535,
+      "pg_exact_recall": 0.29151873767258385
+    },
+    "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": {
+      "accuracy": 0.7410185073182533,
+      "macro_f1": 0.4790690920175087,
+      "f1_H": 0.8566581849024597,
+      "f1_P": 0.11989100817438691,
+      "f1_G": 0.46065808297567956,
+      "auroc": 0.7807167109600527,
+      "auprc": 0.62870306075983,
+      "sequence_count": 2395,
+      "sentence_count": 8267,
+      "pg_sentence_count": 2328,
+      "pg_exact_recall": 0.24527491408934707
+    },
+    "poolside/laguna-xs-2.1": {
+      "accuracy": 0.7451939881160433,
+      "macro_f1": 0.5174103221412091,
+      "f1_H": 0.8502984846165621,
+      "f1_P": 0.11772400261608895,
+      "f1_G": 0.5842084791909763,
+      "auroc": 0.773335963027033,
+      "auprc": 0.673882293794435,
+      "sequence_count": 2395,
+      "sentence_count": 8583,
+      "pg_sentence_count": 2644,
+      "pg_exact_recall": 0.3180786686838124
+    }
+  },
+  "per_generator_matched_summary": {
+    "shared_key_count": 727,
+    "accuracy": {
+      "mean": 0.739412623830306,
+      "std": 0.0036909872774520728
+    },
+    "macro_f1": {
+      "mean": 0.509947119712648,
+      "std": 0.013989138411513617
+    },
+    "f1_H": {
+      "mean": 0.8524936936212668,
+      "std": 0.0022408785830752165
+    },
+    "f1_P": {
+      "mean": 0.14511560373451773,
+      "std": 0.020016299985064743
+    },
+    "f1_G": {
+      "mean": 0.5322320617821596,
+      "std": 0.040285948095593514
+    },
+    "auroc": {
+      "mean": 0.7960431464841946,
+      "std": 0.018381971861291896
+    },
+    "pg_exact_recall": {
+      "mean": 0.30095320121545893,
+      "std": 0.027569607876324877
+    }
+  },
+  "per_intervention_tier": {
+    "human": {
+      "sequence_count": 1668,
+      "sentence_count": 5939,
+      "target_class_recall": 0.9353426502778246,
+      "binary_ai_recall": 0.06465734972217545,
+      "auroc": 0.8075360191214236,
+      "auprc": 0.8659710868068289
+    },
+    "p_light": {
+      "sequence_count": 1788,
+      "sentence_count": 6322,
+      "target_class_recall": 0.027522935779816515,
+      "binary_ai_recall": 0.0969629863967099,
+      "auroc": 0.5572449397089325,
+      "auprc": 0.5700402139746961
+    },
+    "p_medium": {
+      "sequence_count": 2146,
+      "sentence_count": 7149,
+      "target_class_recall": 0.08127010770737166,
+      "binary_ai_recall": 0.25919709050216816,
+      "auroc": 0.7364402360728487,
+      "auprc": 0.765019748407275
+    },
+    "p_heavy": {
+      "sequence_count": 1807,
+      "sentence_count": 5741,
+      "target_class_recall": 0.17645009580212506,
+      "binary_ai_recall": 0.466991813272949,
+      "auroc": 0.8545556008234328,
+      "auprc": 0.8524587490379384
+    },
+    "g_independent": {
+      "sequence_count": 6060,
+      "sentence_count": 24892,
+      "target_class_recall": 0.5062670737586373,
+      "binary_ai_recall": 0.5656435802667523,
+      "auroc": 0.8704853121741184,
+      "auprc": 0.9645383465564042
+    }
+  },
+  "hybrid_segmentation": {
+    "overall": {
+      "sequence_count": 27428,
+      "sentence_count": 116596,
+      "exact_boundary_f1": 0.52424891658957,
+      "exact_boundary_precision": 0.6271260484622554,
+      "exact_boundary_recall": 0.45036810842466324,
+      "slack_boundary_f1": 0.6748551395043093,
+      "slack_boundary_precision": 0.8072868126747437,
+      "slack_boundary_recall": 0.5797498535932402,
+      "windowdiff": 0.46414473912650955,
+      "ai_ratio_g_mae": 0.17614906104365063,
+      "ai_ratio_assisted_mae": 0.27424113150306745,
+      "macro_f1": 0.5060176084817586,
+      "accuracy": 0.6552626162132492
+    },
+    "by_pattern": {
+      "G-H": {
+        "sequence_count": 2982,
+        "sentence_count": 10729,
+        "exact_boundary_f1": 0.5177249094060186,
+        "exact_boundary_precision": 0.48826151560178305,
+        "exact_boundary_recall": 0.5509725016767271,
+        "slack_boundary_f1": 0.6784307546872539,
+        "slack_boundary_precision": 0.6398216939078751,
+        "slack_boundary_recall": 0.721998658618377,
+        "windowdiff": 0.4130058126537,
+        "ai_ratio_g_mae": 0.2762446123648701,
+        "ai_ratio_assisted_mae": 0.2444233688293015,
+        "macro_f1": 0.47420834158544717,
+        "accuracy": 0.704911920961879
+      },
+      "H-G": {
+        "sequence_count": 3098,
+        "sentence_count": 10757,
+        "exact_boundary_f1": 0.5304757561939505,
+        "exact_boundary_precision": 0.5012927319735708,
+        "exact_boundary_recall": 0.5632666236281472,
+        "slack_boundary_f1": 0.6888584891320869,
+        "slack_boundary_precision": 0.6509623671358805,
+        "slack_boundary_recall": 0.7314396384764364,
+        "windowdiff": 0.4191144824618033,
+        "ai_ratio_g_mae": 0.2789138838744613,
+        "ai_ratio_assisted_mae": 0.24714556059187132,
+        "macro_f1": 0.47175978586646855,
+        "accuracy": 0.7001952217160918
+      },
+      "H-G-H": {
+        "sequence_count": 5977,
+        "sentence_count": 30400,
+        "exact_boundary_f1": 0.5981967505802536,
+        "exact_boundary_precision": 0.641244019138756,
+        "exact_boundary_recall": 0.5605655010875021,
+        "slack_boundary_f1": 0.7790573111944297,
+        "slack_boundary_precision": 0.8351196172248804,
+        "slack_boundary_recall": 0.7300485193240757,
+        "windowdiff": 0.3794509907024547,
+        "ai_ratio_g_mae": 0.194252312502919,
+        "ai_ratio_assisted_mae": 0.1742687956477989,
+        "macro_f1": 0.49795333594689284,
+        "accuracy": 0.7754934210526315
+      },
+      "H-P": {
+        "sequence_count": 2763,
+        "sentence_count": 8717,
+        "exact_boundary_f1": 0.35762453774200564,
+        "exact_boundary_precision": 0.44820065430752454,
+        "exact_boundary_recall": 0.2975027144408252,
+        "slack_boundary_f1": 0.5085925603654559,
+        "slack_boundary_precision": 0.6374045801526718,
+        "slack_boundary_recall": 0.42309084328628305,
+        "windowdiff": 0.5349861261913379,
+        "ai_ratio_g_mae": 0.12976713193829145,
+        "ai_ratio_assisted_mae": 0.40931409560915694,
+        "macro_f1": 0.277547416566339,
+        "accuracy": 0.46116783297005853
+      },
+      "H-P-G": {
+        "sequence_count": 78,
+        "sentence_count": 386,
+        "exact_boundary_f1": 0.4357142857142858,
+        "exact_boundary_precision": 0.49193548387096775,
+        "exact_boundary_recall": 0.391025641025641,
+        "slack_boundary_f1": 0.7214285714285714,
+        "slack_boundary_precision": 0.8145161290322581,
+        "slack_boundary_recall": 0.6474358974358975,
+        "windowdiff": 0.52008547008547,
+        "ai_ratio_g_mae": 0.16992160928055983,
+        "ai_ratio_assisted_mae": 0.3808383480255407,
+        "macro_f1": 0.43301530449460174,
+        "accuracy": 0.5025906735751295
+      },
+      "H-P-G-H": {
+        "sequence_count": 4537,
+        "sentence_count": 24577,
+        "exact_boundary_f1": 0.5777348599806871,
+        "exact_boundary_precision": 0.7721238938053098,
+        "exact_boundary_recall": 0.46153846153846156,
+        "slack_boundary_f1": 0.7083275854140801,
+        "slack_boundary_precision": 0.9466568338249755,
+        "slack_boundary_recall": 0.5658658438028066,
+        "windowdiff": 0.46784376082370355,
+        "ai_ratio_g_mae": 0.15074698313609328,
+        "ai_ratio_assisted_mae": 0.2867783547712486,
+        "macro_f1": 0.49313250218787674,
+        "accuracy": 0.625991780933393
+      },
+      "H-P-H": {
+        "sequence_count": 5255,
+        "sentence_count": 22224,
+        "exact_boundary_f1": 0.4360805507302323,
+        "exact_boundary_precision": 0.6733558513808862,
+        "exact_boundary_recall": 0.32245480494766887,
+        "slack_boundary_f1": 0.5688734478543395,
+        "slack_boundary_precision": 0.8784025432147824,
+        "slack_boundary_recall": 0.42064700285442436,
+        "windowdiff": 0.549158171356078,
+        "ai_ratio_g_mae": 0.10994859775159246,
+        "ai_ratio_assisted_mae": 0.26792605407624576,
+        "macro_f1": 0.3285097606860881,
+        "accuracy": 0.6311645068394528
+      },
+      "P-G": {
+        "sequence_count": 2,
+        "sentence_count": 7,
+        "exact_boundary_f1": 0.4,
+        "exact_boundary_precision": 0.3333333333333333,
+        "exact_boundary_recall": 0.5,
+        "slack_boundary_f1": 0.8,
+        "slack_boundary_precision": 0.6666666666666666,
+        "slack_boundary_recall": 1.0,
+        "windowdiff": 0.6666666666666666,
+        "ai_ratio_g_mae": 0.3406147506715057,
+        "ai_ratio_assisted_mae": 0.746112594994922,
+        "macro_f1": 0.2222222222222222,
+        "accuracy": 0.2857142857142857
+      },
+      "P-H": {
+        "sequence_count": 2736,
+        "sentence_count": 8799,
+        "exact_boundary_f1": 0.3826947912182523,
+        "exact_boundary_precision": 0.4654450261780105,
+        "exact_boundary_recall": 0.32492690058479534,
+        "slack_boundary_f1": 0.5071028842014637,
+        "slack_boundary_precision": 0.6167539267015707,
+        "slack_boundary_recall": 0.4305555555555556,
+        "windowdiff": 0.5131883528265107,
+        "ai_ratio_g_mae": 0.12731472365364738,
+        "ai_ratio_assisted_mae": 0.4073671266245387,
+        "macro_f1": 0.27932925174570605,
+        "accuracy": 0.46630298897602
+      }
+    }
+  },
+  "per_document_slice_stats": {
+    "02538d54e26b67ccf7de264f9d79dcf93970bc82eb357b20a06d14e1876505cc": {
+      "overall_cm": [
+        2677,
+        34,
+        156,
+        1364,
+        155,
+        269,
+        1213,
+        105,
+        1126
+      ],
+      "human_non_hybrid_cm": [
+        213,
+        3,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          72,
+          3,
+          12,
+          49,
+          7,
+          61
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          68,
+          11,
+          13,
+          86,
+          12,
+          65
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          61,
+          5,
+          14,
+          71,
+          2,
+          78
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          68,
+          6,
+          13,
+          72,
+          5,
+          77
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          73,
+          11,
+          12,
+          73,
+          10,
+          62
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          58,
+          11,
+          21,
+          49,
+          7,
+          72
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          71,
+          5,
+          18,
+          53,
+          3,
+          51
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          64,
+          5,
+          9,
+          50,
+          5,
+          35
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          69,
+          5,
+          9,
+          47,
+          2,
+          46
+        ]
+      },
+      "hybrid_exact_boundary": [
+        802,
+        1394,
+        1966
+      ]
+    },
+    "06f668496f370e5c66f6383c7c7fab81a96001d822d6866136f411e320f42058": {
+      "overall_cm": [
+        4527,
+        82,
+        480,
+        2337,
+        316,
+        789,
+        1583,
+        233,
+        2431
+      ],
+      "human_non_hybrid_cm": [
+        395,
+        10,
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          123,
+          16,
+          42,
+          78,
+          5,
+          124
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          126,
+          19,
+          40,
+          100,
+          16,
+          136
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          123,
+          12,
+          43,
+          83,
+          8,
+          161
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          129,
+          19,
+          48,
+          81,
+          16,
+          142
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          131,
+          9,
+          40,
+          94,
+          18,
+          118
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          122,
+          16,
+          37,
+          62,
+          25,
+          154
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          121,
+          15,
+          46,
+          88,
+          9,
+          106
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          136,
+          13,
+          37,
+          76,
+          8,
+          85
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          121,
+          16,
+          30,
+          69,
+          9,
+          99
+        ]
+      },
+      "hybrid_exact_boundary": [
+        1795,
+        2919,
+        3569
+      ]
+    },
+    "0883d6ab63207308679167006c905738032162c37fdd359b09443c3fdc1b0284": {
+      "overall_cm": [
+        221,
+        0,
+        0,
+        106,
+        16,
+        14,
+        98,
+        9,
+        44
+      ],
+      "human_non_hybrid_cm": [
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          5,
+          0,
+          1
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          1,
+          4,
+          0,
+          1
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          5,
+          0,
+          1,
+          4,
+          0,
+          3
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          3,
+          1,
+          2,
+          4,
+          0,
+          2
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          2,
+          6,
+          1,
+          2
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          5,
+          0,
+          2
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          3,
+          1,
+          1
+        ]
+      },
+      "hybrid_exact_boundary": [
+        56,
+        86,
+        162
+      ]
+    },
+    "08ca4195a9a2a9ebb283d3701d7665a8fe6b827d648783cee58540ea37c54888": {
+      "overall_cm": [
+        604,
+        0,
+        25,
+        306,
+        54,
+        46,
+        240,
+        43,
+        179
+      ],
+      "human_non_hybrid_cm": [
+        36,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          18,
+          2,
+          3,
+          14,
+          1,
+          8
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          16,
+          3,
+          0,
+          13,
+          3,
+          8
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          20,
+          1,
+          3,
+          10,
+          0,
+          16
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          16,
+          3,
+          4,
+          11,
+          3,
+          9
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          18,
+          2,
+          2,
+          13,
+          3,
+          7
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          7,
+          3,
+          0,
+          12,
+          6,
+          2
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          18,
+          2,
+          1,
+          12,
+          1,
+          7
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          18,
+          2,
+          1,
+          9,
+          0,
+          7
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          16,
+          1,
+          4,
+          9,
+          1,
+          12
+        ]
+      },
+      "hybrid_exact_boundary": [
+        169,
+        263,
+        423
+      ]
+    },
+    "1c0c760d2ac0249aa505eb6e40ee6b505d2ce78a4f04f09485351659a54576bb": {
+      "overall_cm": [
+        6853,
+        53,
+        323,
+        3604,
+        292,
+        841,
+        2847,
+        346,
+        2505
+      ],
+      "human_non_hybrid_cm": [
+        560,
+        8,
+        27,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          165,
+          14,
+          35,
+          147,
+          13,
+          119
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          169,
+          17,
+          45,
+          181,
+          17,
+          148
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          173,
+          13,
+          44,
+          169,
+          14,
+          171
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          187,
+          12,
+          37,
+          169,
+          13,
+          133
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          185,
+          12,
+          46,
+          176,
+          28,
+          105
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          190,
+          22,
+          43,
+          121,
+          33,
+          142
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          196,
+          13,
+          41,
+          113,
+          9,
+          121
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          153,
+          10,
+          36,
+          125,
+          20,
+          71
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          180,
+          6,
+          28,
+          113,
+          12,
+          154
+        ]
+      },
+      "hybrid_exact_boundary": [
+        1996,
+        3310,
+        5022
+      ]
+    },
+    "1c6f653c77b19704f4d8deb18eb61b5f3433313d486caa39438d96c0da08487e": {
+      "overall_cm": [
+        703,
+        0,
+        23,
+        407,
+        22,
+        36,
+        391,
+        20,
+        202
+      ],
+      "human_non_hybrid_cm": [
+        55,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          13,
+          3,
+          1,
+          17,
+          1,
+          12
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          22,
+          2,
+          3,
+          17,
+          1,
+          11
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          23,
+          0,
+          3,
+          22,
+          0,
+          14
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          21,
+          1,
+          3,
+          22,
+          1,
+          9
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          26,
+          0,
+          1,
+          21,
+          2,
+          8
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          22,
+          1,
+          2,
+          24,
+          2,
+          11
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          18,
+          1,
+          2,
+          9,
+          1,
+          11
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          20,
+          1,
+          1,
+          18,
+          1,
+          3
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          20,
+          2,
+          0,
+          16,
+          1,
+          15
+        ]
+      },
+      "hybrid_exact_boundary": [
+        138,
+        244,
+        536
+      ]
+    },
+    "2584062405a8c53ce213534888e9e70226beb716e833e2c8f60b4c539c776e56": {
+      "overall_cm": [
+        5076,
+        28,
+        532,
+        2618,
+        332,
+        775,
+        1570,
+        103,
+        2403
+      ],
+      "human_non_hybrid_cm": [
+        503,
+        7,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          144,
+          9,
+          41,
+          95,
+          7,
+          153
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          129,
+          24,
+          46,
+          114,
+          14,
+          154
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          138,
+          13,
+          45,
+          107,
+          4,
+          168
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          134,
+          30,
+          36,
+          88,
+          6,
+          130
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          138,
+          15,
+          31,
+          107,
+          7,
+          136
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          133,
+          21,
+          42,
+          31,
+          3,
+          90
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          125,
+          17,
+          43,
+          76,
+          4,
+          99
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          131,
+          12,
+          26,
+          76,
+          4,
+          76
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          143,
+          11,
+          29,
+          63,
+          3,
+          112
+        ]
+      },
+      "hybrid_exact_boundary": [
+        1725,
+        2813,
+        3633
+      ]
+    },
+    "2d380f564ccf3f6a3689c9d92060f118c7004c7b1b3a392c0a6718ee58485b8f": {
+      "overall_cm": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "human_non_hybrid_cm": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {},
+      "hybrid_exact_boundary": [
+        0,
+        0,
+        0
+      ]
+    },
+    "3151626b1f390939662d5bc50785ec2477edeef995a67afc001bfb81bea5ba06": {
+      "overall_cm": [
+        497,
+        0,
+        1,
+        255,
+        39,
+        42,
+        185,
+        18,
+        192
+      ],
+      "human_non_hybrid_cm": [
+        35,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          14,
+          4,
+          2,
+          8,
+          0,
+          14
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          13,
+          3,
+          3,
+          8,
+          2,
+          15
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          12,
+          0,
+          3,
+          10,
+          1,
+          15
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          17,
+          3,
+          2,
+          10,
+          0,
+          13
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          13,
+          4,
+          1,
+          10,
+          0,
+          12
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          14,
+          0,
+          3,
+          10,
+          2,
+          7
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          19,
+          1,
+          2,
+          4,
+          2,
+          3
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          14,
+          3,
+          2,
+          13,
+          2,
+          5
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          16,
+          1,
+          1,
+          8,
+          0,
+          7
+        ]
+      },
+      "hybrid_exact_boundary": [
+        119,
+        215,
+        321
+      ]
+    },
+    "331735867ebc150adedc90f04ec0e2c4d54dbf578d5afc9ac85552946c3a3b63": {
+      "overall_cm": [
+        4824,
+        1,
+        190,
+        2267,
+        212,
+        611,
+        1630,
+        188,
+        2095
+      ],
+      "human_non_hybrid_cm": [
+        430,
+        1,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          119,
+          11,
+          31,
+          80,
+          6,
+          94
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          114,
+          9,
+          40,
+          108,
+          18,
+          121
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          115,
+          8,
+          30,
+          105,
+          5,
+          128
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          124,
+          12,
+          34,
+          103,
+          6,
+          133
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          113,
+          17,
+          34,
+          97,
+          16,
+          106
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          108,
+          13,
+          27,
+          64,
+          13,
+          127
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          102,
+          13,
+          30,
+          64,
+          7,
+          89
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          98,
+          11,
+          25,
+          72,
+          9,
+          62
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          121,
+          4,
+          20,
+          66,
+          9,
+          99
+        ]
+      },
+      "hybrid_exact_boundary": [
+        1502,
+        2385,
+        3356
+      ]
+    },
+    "405ea7df4ff11eddf4b405e83b047acf2d3b758556a29aa1827b474fcde94d14": {
+      "overall_cm": [
+        692,
+        41,
+        70,
+        379,
+        46,
+        107,
+        296,
+        59,
+        383
+      ],
+      "human_non_hybrid_cm": [
+        64,
+        3,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          22,
+          3,
+          5,
+          15,
+          3,
+          15
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          17,
+          5,
+          3,
+          22,
+          4,
+          17
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          15,
+          3,
+          6,
+          15,
+          2,
+          25
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          20,
+          2,
+          5,
+          11,
+          4,
+          23
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          23,
+          2,
+          2,
+          21,
+          3,
+          15
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          21,
+          1,
+          9,
+          11,
+          3,
+          20
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          22,
+          2,
+          5,
+          12,
+          1,
+          16
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          17,
+          3,
+          6,
+          17,
+          3,
+          12
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          18,
+          1,
+          6,
+          7,
+          2,
+          24
+        ]
+      },
+      "hybrid_exact_boundary": [
+        278,
+        477,
+        611
+      ]
+    },
+    "44671578be80aeb35870d9bb50a6894da49ffd2b299bcb3a15a348762d62c7e3": {
+      "overall_cm": [
+        2004,
+        115,
+        106,
+        816,
+        154,
+        324,
+        594,
+        149,
+        1151
+      ],
+      "human_non_hybrid_cm": [
+        167,
+        8,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          40,
+          5,
+          14,
+          24,
+          7,
+          62
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          46,
+          3,
+          22,
+          36,
+          11,
+          57
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          32,
+          5,
+          19,
+          44,
+          4,
+          71
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          45,
+          10,
+          13,
+          30,
+          12,
+          60
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          34,
+          8,
+          17,
+          29,
+          8,
+          53
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          35,
+          9,
+          13,
+          29,
+          10,
+          64
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          39,
+          9,
+          14,
+          27,
+          6,
+          62
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          47,
+          11,
+          10,
+          32,
+          2,
+          47
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          51,
+          5,
+          8,
+          33,
+          6,
+          58
+        ]
+      },
+      "hybrid_exact_boundary": [
+        869,
+        1419,
+        1507
+      ]
+    },
+    "44f0cb7bd1ea6a25372c0f218be777694d6df9b9d2ee75b0a50cf49fc071465e": {
+      "overall_cm": [
+        3618,
+        66,
+        235,
+        1800,
+        163,
+        403,
+        1419,
+        155,
+        1583
+      ],
+      "human_non_hybrid_cm": [
+        309,
+        8,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          78,
+          5,
+          15,
+          80,
+          1,
+          76
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          88,
+          10,
+          18,
+          94,
+          13,
+          96
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          91,
+          6,
+          20,
+          91,
+          4,
+          95
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          95,
+          9,
+          22,
+          77,
+          6,
+          103
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          97,
+          7,
+          18,
+          82,
+          11,
+          76
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          77,
+          10,
+          30,
+          62,
+          12,
+          69
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          86,
+          7,
+          16,
+          63,
+          5,
+          72
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          101,
+          10,
+          15,
+          64,
+          8,
+          47
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          105,
+          6,
+          13,
+          56,
+          9,
+          97
+        ]
+      },
+      "hybrid_exact_boundary": [
+        1183,
+        1926,
+        2653
+      ]
+    },
+    "475d1c5180d0c84bc0cae32ba5eb428cbadddda97d723e6ea1fc9a7c5d6a88d1": {
+      "overall_cm": [
+        1348,
+        29,
+        38,
+        730,
+        122,
+        59,
+        407,
+        102,
+        612
+      ],
+      "human_non_hybrid_cm": [
+        113,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          33,
+          7,
+          2,
+          20,
+          6,
+          24
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          33,
+          4,
+          5,
+          28,
+          4,
+          30
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          35,
+          9,
+          3,
+          22,
+          3,
+          38
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          34,
+          9,
+          3,
+          17,
+          5,
+          34
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          36,
+          6,
+          3,
+          23,
+          6,
+          28
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          28,
+          3,
+          3,
+          13,
+          5,
+          21
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          35,
+          4,
+          2,
+          20,
+          4,
+          24
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          40,
+          4,
+          0,
+          12,
+          3,
+          19
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          39,
+          3,
+          2,
+          21,
+          2,
+          27
+        ]
+      },
+      "hybrid_exact_boundary": [
+        492,
+        785,
+        1079
+      ]
+    },
+    "4c6329c8b6a8bbcdbab71a20de00d20df32f3d6813f29d965cbf138bf83a6ef6": {
+      "overall_cm": [
+        481,
+        0,
+        1,
+        214,
+        17,
+        73,
+        133,
+        11,
+        202
+      ],
+      "human_non_hybrid_cm": [
+        48,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          9,
+          2,
+          3,
+          7,
+          0,
+          10
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          13,
+          0,
+          4,
+          8,
+          1,
+          7
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          13,
+          0,
+          4,
+          9,
+          0,
+          13
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          11,
+          1,
+          3,
+          9,
+          0,
+          11
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          11,
+          1,
+          5,
+          5,
+          2,
+          7
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          12,
+          1,
+          4,
+          3,
+          3,
+          12
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          11,
+          1,
+          2,
+          5,
+          0,
+          8
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          3,
+          4,
+          0,
+          8
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          7,
+          2,
+          3,
+          6,
+          1,
+          8
+        ]
+      },
+      "hybrid_exact_boundary": [
+        159,
+        214,
+        343
+      ]
+    },
+    "4efbd440cf3aceba07748fe0ad16a17553bfe1286de58a3d6c2b5c45a82f585f": {
+      "overall_cm": [
+        2739,
+        1,
+        144,
+        1287,
+        215,
+        256,
+        1093,
+        132,
+        914
+      ],
+      "human_non_hybrid_cm": [
+        240,
+        1,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          75,
+          8,
+          11,
+          55,
+          6,
+          47
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          65,
+          12,
+          16,
+          64,
+          7,
+          68
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          70,
+          10,
+          15,
+          65,
+          7,
+          59
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          65,
+          7,
+          14,
+          64,
+          6,
+          60
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          60,
+          13,
+          16,
+          65,
+          8,
+          43
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          60,
+          18,
+          11,
+          31,
+          8,
+          32
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          64,
+          12,
+          11,
+          52,
+          7,
+          39
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          63,
+          7,
+          7,
+          54,
+          5,
+          29
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          73,
+          7,
+          8,
+          51,
+          5,
+          43
+        ]
+      },
+      "hybrid_exact_boundary": [
+        734,
+        1197,
+        1882
+      ]
+    },
+    "590d706d6464f842bb69a22fd43fe527572e245826d5e4029481c77d4d2ab97f": {
+      "overall_cm": [
+        973,
+        1,
+        5,
+        450,
+        58,
+        68,
+        342,
+        56,
+        371
+      ],
+      "human_non_hybrid_cm": [
+        103,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          19,
+          2,
+          2,
+          14,
+          6,
+          13
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          15,
+          4,
+          2,
+          21,
+          4,
+          16
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          21,
+          1,
+          4,
+          24,
+          1,
+          20
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          16,
+          2,
+          4,
+          23,
+          2,
+          19
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          28,
+          2,
+          2,
+          19,
+          2,
+          19
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          25,
+          4,
+          5,
+          15,
+          3,
+          17
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          13,
+          5,
+          2,
+          7,
+          1,
+          20
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          20,
+          2,
+          1,
+          11,
+          2,
+          9
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          19,
+          1,
+          3,
+          12,
+          2,
+          17
+        ]
+      },
+      "hybrid_exact_boundary": [
+        315,
+        455,
+        730
+      ]
+    },
+    "597d161a5ff08e676f613603bbf8c5a9631b5ff11593c328e8e5fe1d7c3f34f9": {
+      "overall_cm": [
+        2614,
+        1,
+        111,
+        1302,
+        80,
+        336,
+        926,
+        74,
+        1085
+      ],
+      "human_non_hybrid_cm": [
+        233,
+        1,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          58,
+          5,
+          15,
+          48,
+          3,
+          61
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          79,
+          7,
+          13,
+          62,
+          4,
+          59
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          64,
+          2,
+          19,
+          58,
+          3,
+          70
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          81,
+          6,
+          18,
+          64,
+          3,
+          71
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          63,
+          4,
+          13,
+          51,
+          6,
+          45
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          56,
+          5,
+          20,
+          21,
+          1,
+          31
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          58,
+          4,
+          18,
+          44,
+          2,
+          53
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          76,
+          1,
+          12,
+          35,
+          4,
+          34
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          59,
+          1,
+          15,
+          36,
+          4,
+          51
+        ]
+      },
+      "hybrid_exact_boundary": [
+        797,
+        1248,
+        1868
+      ]
+    },
+    "801846f6ee651d840c7a656c497ef4b963a61889f7bca1d8951fe661aa11b486": {
+      "overall_cm": [
+        1855,
+        61,
+        67,
+        934,
+        139,
+        205,
+        721,
+        111,
+        684
+      ],
+      "human_non_hybrid_cm": [
+        149,
+        4,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          48,
+          8,
+          10,
+          34,
+          2,
+          32
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          45,
+          10,
+          9,
+          45,
+          8,
+          32
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          42,
+          7,
+          9,
+          32,
+          5,
+          54
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          43,
+          5,
+          10,
+          36,
+          12,
+          42
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          45,
+          12,
+          10,
+          37,
+          5,
+          28
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          38,
+          5,
+          10,
+          17,
+          0,
+          27
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          42,
+          6,
+          11,
+          39,
+          6,
+          29
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          42,
+          6,
+          9,
+          28,
+          4,
+          18
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          46,
+          5,
+          7,
+          29,
+          5,
+          21
+        ]
+      },
+      "hybrid_exact_boundary": [
+        614,
+        959,
+        1496
+      ]
+    },
+    "809649a72382291b094ec7b7efc8f122910eb2f618c366c3e923f9bda1d9aa3d": {
+      "overall_cm": [
+        475,
+        0,
+        9,
+        244,
+        24,
+        58,
+        115,
+        2,
+        229
+      ],
+      "human_non_hybrid_cm": [
+        44,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          15,
+          1,
+          4,
+          4,
+          0,
+          10
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          14,
+          1,
+          3,
+          6,
+          0,
+          19
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          13,
+          1,
+          4,
+          5,
+          0,
+          17
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          13,
+          0,
+          4,
+          7,
+          0,
+          16
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          11,
+          3,
+          2,
+          6,
+          0,
+          8
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          15,
+          1,
+          4,
+          5,
+          0,
+          12
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          12,
+          1,
+          5,
+          7,
+          0,
+          14
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          14,
+          1,
+          2,
+          9,
+          1,
+          7
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          14,
+          2,
+          4,
+          4,
+          0,
+          9
+        ]
+      },
+      "hybrid_exact_boundary": [
+        138,
+        204,
+        290
+      ]
+    },
+    "8d8686531fb07f8729cc99be642e18aa636f730779b9982d6df46a3c35dd9885": {
+      "overall_cm": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "human_non_hybrid_cm": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {},
+      "hybrid_exact_boundary": [
+        0,
+        0,
+        0
+      ]
+    },
+    "9e8721d24e470d281534017b15848924f2016c0d789a336f7697178b9f9d689b": {
+      "overall_cm": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "human_non_hybrid_cm": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {},
+      "hybrid_exact_boundary": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ac9fba27d1e91080bad7b7e5d2464a1019f0678ad6703aa6349f67c128c293ae": {
+      "overall_cm": [
+        2006,
+        1,
+        1,
+        966,
+        152,
+        267,
+        776,
+        65,
+        733
+      ],
+      "human_non_hybrid_cm": [
+        159,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          53,
+          6,
+          15,
+          40,
+          5,
+          43
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          39,
+          9,
+          18,
+          57,
+          7,
+          36
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          52,
+          3,
+          17,
+          52,
+          0,
+          50
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          55,
+          13,
+          9,
+          43,
+          1,
+          48
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          47,
+          6,
+          15,
+          50,
+          4,
+          34
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          47,
+          10,
+          12,
+          16,
+          6,
+          28
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          52,
+          9,
+          7,
+          35,
+          4,
+          32
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          45,
+          7,
+          10,
+          27,
+          3,
+          22
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          55,
+          6,
+          8,
+          29,
+          2,
+          34
+        ]
+      },
+      "hybrid_exact_boundary": [
+        615,
+        915,
+        1464
+      ]
+    },
+    "b0cc590ead65bb6812d2597c78e0cf872b2e06066a3bdcf418ee881851699e3c": {
+      "overall_cm": [
+        1118,
+        0,
+        61,
+        476,
+        164,
+        178,
+        315,
+        99,
+        529
+      ],
+      "human_non_hybrid_cm": [
+        82,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          25,
+          7,
+          12,
+          15,
+          3,
+          32
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          22,
+          8,
+          8,
+          18,
+          4,
+          29
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          23,
+          7,
+          13,
+          17,
+          0,
+          31
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          21,
+          9,
+          7,
+          25,
+          3,
+          25
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          16,
+          9,
+          12,
+          17,
+          8,
+          23
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          22,
+          7,
+          9,
+          13,
+          7,
+          19
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          23,
+          8,
+          7,
+          10,
+          4,
+          25
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          19,
+          8,
+          3,
+          11,
+          5,
+          20
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          28,
+          5,
+          3,
+          17,
+          6,
+          23
+        ]
+      },
+      "hybrid_exact_boundary": [
+        506,
+        796,
+        894
+      ]
+    },
+    "b7782581e8eb82ab4212d628a7aa3499985d5e9b4916471e4c1788cacba0bc50": {
+      "overall_cm": [
+        1862,
+        6,
+        82,
+        877,
+        64,
+        182,
+        842,
+        55,
+        801
+      ],
+      "human_non_hybrid_cm": [
+        202,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          49,
+          3,
+          10,
+          38,
+          1,
+          41
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          54,
+          5,
+          10,
+          62,
+          7,
+          41
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          42,
+          2,
+          8,
+          50,
+          2,
+          66
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          43,
+          2,
+          8,
+          52,
+          3,
+          46
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          38,
+          0,
+          10,
+          58,
+          3,
+          41
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          34,
+          4,
+          8,
+          23,
+          2,
+          35
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          38,
+          1,
+          7,
+          37,
+          3,
+          49
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          45,
+          1,
+          8,
+          48,
+          4,
+          26
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          55,
+          5,
+          4,
+          30,
+          1,
+          32
+        ]
+      },
+      "hybrid_exact_boundary": [
+        520,
+        869,
+        1352
+      ]
+    },
+    "b853160fb5109fb5df3dd52f5617d8b51bcc9773b8820190cba5f15b12f055a4": {
+      "overall_cm": [
+        306,
+        0,
+        42,
+        120,
+        34,
+        37,
+        85,
+        41,
+        158
+      ],
+      "human_non_hybrid_cm": [
+        35,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          7,
+          1,
+          1,
+          4,
+          0,
+          8
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          2,
+          0,
+          11
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          7,
+          1,
+          2,
+          6,
+          1,
+          9
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          5,
+          2,
+          0,
+          3,
+          3,
+          7
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          5,
+          5,
+          2,
+          8
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          7,
+          1,
+          4,
+          3,
+          1,
+          4
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          4,
+          3,
+          4
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          7,
+          1,
+          2,
+          2,
+          4,
+          6
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          5,
+          3,
+          3,
+          6,
+          1,
+          9
+        ]
+      },
+      "hybrid_exact_boundary": [
+        157,
+        227,
+        270
+      ]
+    },
+    "bb980131bb81d959eb524da2a74f54393840fcf309b6d35c390088bd5a3d3e22": {
+      "overall_cm": [
+        319,
+        0,
+        10,
+        85,
+        15,
+        59,
+        67,
+        6,
+        234
+      ],
+      "human_non_hybrid_cm": [
+        28,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          8,
+          2,
+          4,
+          3,
+          0,
+          11
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          3,
+          2,
+          4,
+          4,
+          0,
+          18
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          2,
+          3,
+          0,
+          16
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          3,
+          1,
+          1,
+          7,
+          0,
+          10
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          5,
+          2,
+          9
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          7,
+          1,
+          3,
+          1,
+          1,
+          14
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          7,
+          0,
+          6,
+          8,
+          0,
+          8
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          5,
+          0,
+          4,
+          3,
+          0,
+          8
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          1,
+          8
+        ]
+      },
+      "hybrid_exact_boundary": [
+        137,
+        193,
+        214
+      ]
+    },
+    "c492a5589d1aa3fa3d814beca489acb36667c705a55087e1f7b553fd3b37e314": {
+      "overall_cm": [
+        2156,
+        47,
+        106,
+        799,
+        119,
+        436,
+        664,
+        67,
+        1171
+      ],
+      "human_non_hybrid_cm": [
+        193,
+        3,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          56,
+          5,
+          21,
+          32,
+          6,
+          62
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          47,
+          6,
+          22,
+          54,
+          5,
+          72
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          48,
+          6,
+          33,
+          41,
+          3,
+          71
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          29,
+          6,
+          16,
+          37,
+          3,
+          69
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          37,
+          9,
+          14,
+          39,
+          7,
+          59
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          34,
+          8,
+          27,
+          13,
+          2,
+          52
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          28,
+          7,
+          19,
+          30,
+          1,
+          60
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          33,
+          4,
+          17,
+          17,
+          2,
+          34
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          46,
+          3,
+          13,
+          32,
+          2,
+          42
+        ]
+      },
+      "hybrid_exact_boundary": [
+        847,
+        1301,
+        1559
+      ]
+    },
+    "cc92690120ab2de612581d233169736aa41366d2badb899067e96253dfd2c420": {
+      "overall_cm": [
+        76,
+        61,
+        1,
+        37,
+        1,
+        20,
+        51,
+        2,
+        81
+      ],
+      "human_non_hybrid_cm": [
+        17,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          3,
+          0,
+          1,
+          2,
+          1,
+          4
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          4,
+          0,
+          3
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          4
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0,
+          6
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          5,
+          0,
+          1,
+          3,
+          0,
+          4
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          1,
+          2
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          5
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          2
+        ]
+      },
+      "hybrid_exact_boundary": [
+        80,
+        119,
+        99
+      ]
+    },
+    "d448d05c6304f8568289e2baf3caa903d5e1f3cc55ebe350784689e28b7d24d2": {
+      "overall_cm": [
+        2233,
+        23,
+        114,
+        924,
+        141,
+        281,
+        770,
+        134,
+        1103
+      ],
+      "human_non_hybrid_cm": [
+        160,
+        5,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          45,
+          9,
+          13,
+          37,
+          5,
+          50
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          52,
+          9,
+          18,
+          43,
+          5,
+          57
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          40,
+          4,
+          14,
+          44,
+          1,
+          61
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          43,
+          3,
+          9,
+          41,
+          9,
+          62
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          48,
+          6,
+          15,
+          40,
+          10,
+          50
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          36,
+          7,
+          14,
+          36,
+          7,
+          61
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          38,
+          2,
+          8,
+          36,
+          5,
+          45
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          42,
+          5,
+          11,
+          23,
+          9,
+          37
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          48,
+          5,
+          8,
+          37,
+          3,
+          55
+        ]
+      },
+      "hybrid_exact_boundary": [
+        887,
+        1350,
+        1741
+      ]
+    },
+    "d5dfac9dce5132f61cbcd25560a75b092c95c421905e010aed080cec1377d056": {
+      "overall_cm": [
+        413,
+        3,
+        0,
+        212,
+        44,
+        32,
+        176,
+        60,
+        129
+      ],
+      "human_non_hybrid_cm": [
+        41,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          14,
+          0,
+          2,
+          10,
+          1,
+          6
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          14,
+          3,
+          1,
+          17,
+          2,
+          5
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          8,
+          2,
+          1,
+          11,
+          2,
+          12
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          14,
+          5,
+          2,
+          11,
+          4,
+          6
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          2,
+          15,
+          2,
+          2
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          9,
+          1,
+          1,
+          3,
+          5,
+          8
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          16,
+          2,
+          3,
+          2,
+          4,
+          8
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          12,
+          4,
+          0,
+          9,
+          1,
+          3
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          16,
+          4,
+          0,
+          6,
+          3,
+          6
+        ]
+      },
+      "hybrid_exact_boundary": [
+        126,
+        204,
+        306
+      ]
+    },
+    "da8ae2328443bbda6839e3e7544b4ab5effe7ba592c586043f0a63139226cc30": {
+      "overall_cm": [
+        2593,
+        1,
+        131,
+        1124,
+        212,
+        334,
+        846,
+        176,
+        1170
+      ],
+      "human_non_hybrid_cm": [
+        191,
+        1,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          53,
+          4,
+          22,
+          43,
+          6,
+          67
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          48,
+          13,
+          15,
+          52,
+          8,
+          66
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          65,
+          11,
+          25,
+          47,
+          5,
+          78
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          53,
+          14,
+          18,
+          45,
+          12,
+          69
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          56,
+          6,
+          15,
+          51,
+          15,
+          49
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          69,
+          10,
+          14,
+          36,
+          11,
+          72
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          55,
+          9,
+          16,
+          35,
+          9,
+          58
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          54,
+          10,
+          12,
+          38,
+          8,
+          46
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          66,
+          9,
+          16,
+          30,
+          6,
+          65
+        ]
+      },
+      "hybrid_exact_boundary": [
+        961,
+        1470,
+        1874
+      ]
+    },
+    "df59081ffd68a29cb38221e4bf60887e4c38349a61db6ea794db100d7604c807": {
+      "overall_cm": [
+        2605,
+        85,
+        68,
+        1324,
+        315,
+        221,
+        1085,
+        244,
+        1079
+      ],
+      "human_non_hybrid_cm": [
+        230,
+        4,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          67,
+          12,
+          10,
+          46,
+          10,
+          59
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          63,
+          14,
+          15,
+          64,
+          13,
+          53
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          61,
+          18,
+          8,
+          65,
+          10,
+          63
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          67,
+          20,
+          7,
+          50,
+          14,
+          49
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          61,
+          16,
+          12,
+          62,
+          13,
+          43
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          57,
+          10,
+          15,
+          32,
+          26,
+          55
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          70,
+          14,
+          10,
+          46,
+          5,
+          51
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          64,
+          9,
+          6,
+          56,
+          11,
+          32
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          70,
+          12,
+          8,
+          44,
+          9,
+          50
+        ]
+      },
+      "hybrid_exact_boundary": [
+        949,
+        1400,
+        2192
+      ]
+    },
+    "e42612d08f5d00eab2180ce2af83f343bc8bc8e002a979d777061760fb1db290": {
+      "overall_cm": [
+        1865,
+        6,
+        18,
+        899,
+        97,
+        133,
+        785,
+        105,
+        686
+      ],
+      "human_non_hybrid_cm": [
+        148,
+        3,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          44,
+          6,
+          5,
+          31,
+          5,
+          24
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          36,
+          9,
+          7,
+          42,
+          7,
+          35
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          42,
+          6,
+          4,
+          45,
+          5,
+          37
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          46,
+          5,
+          5,
+          25,
+          3,
+          43
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          44,
+          6,
+          7,
+          35,
+          4,
+          22
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          49,
+          2,
+          8,
+          39,
+          6,
+          44
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          47,
+          4,
+          9,
+          35,
+          3,
+          35
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          43,
+          1,
+          4,
+          35,
+          7,
+          23
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          42,
+          1,
+          5,
+          30,
+          4,
+          32
+        ]
+      },
+      "hybrid_exact_boundary": [
+        492,
+        821,
+        1382
+      ]
+    },
+    "e6724e7c7bed4d01e69820f07297b5c439bace3efd3f400949f28ab700d6bb03": {
+      "overall_cm": [
+        2228,
+        0,
+        149,
+        1023,
+        158,
+        265,
+        823,
+        155,
+        908
+      ],
+      "human_non_hybrid_cm": [
+        195,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          55,
+          7,
+          18,
+          42,
+          5,
+          39
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          52,
+          9,
+          15,
+          46,
+          10,
+          46
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          53,
+          8,
+          15,
+          51,
+          6,
+          55
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          59,
+          8,
+          11,
+          45,
+          7,
+          42
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          46,
+          8,
+          14,
+          42,
+          7,
+          46
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          53,
+          12,
+          14,
+          36,
+          18,
+          46
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          56,
+          6,
+          13,
+          31,
+          5,
+          49
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          55,
+          6,
+          8,
+          38,
+          9,
+          30
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          59,
+          5,
+          11,
+          30,
+          7,
+          55
+        ]
+      },
+      "hybrid_exact_boundary": [
+        781,
+        1220,
+        1658
+      ]
+    },
+    "f0befa5dd07d47da0093e1422fab52728f751c9339a08d5a5a9665207fdb1967": {
+      "overall_cm": [
+        581,
+        0,
+        0,
+        218,
+        68,
+        19,
+        335,
+        26,
+        170
+      ],
+      "human_non_hybrid_cm": [
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          19,
+          5,
+          1,
+          16,
+          2,
+          8
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          8,
+          3,
+          1,
+          19,
+          2,
+          9
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          9,
+          3,
+          1,
+          20,
+          2,
+          7
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          8,
+          3,
+          1,
+          18,
+          1,
+          8
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          9,
+          4,
+          0,
+          18,
+          0,
+          8
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          9,
+          4,
+          3,
+          11,
+          1,
+          13
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          16,
+          3,
+          0,
+          21,
+          0,
+          4
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          8,
+          3,
+          1,
+          18,
+          2,
+          3
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          8,
+          2,
+          0,
+          9,
+          1,
+          15
+        ]
+      },
+      "hybrid_exact_boundary": [
+        143,
+        207,
+        425
+      ]
+    },
+    "fd273dcd97470e3e8c1872198a5097d83ec30f8f2a16d3a06a605dcd044d1bb5": {
+      "overall_cm": [
+        1141,
+        24,
+        116,
+        564,
+        118,
+        85,
+        498,
+        125,
+        535
+      ],
+      "human_non_hybrid_cm": [
+        96,
+        3,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "by_generator_cm": {
+        "MiniMaxAI/MiniMax-M3": [
+          0,
+          0,
+          0,
+          35,
+          5,
+          2,
+          22,
+          5,
+          22
+        ],
+        "Qwen/Qwen3.8-27B": [
+          0,
+          0,
+          0,
+          27,
+          8,
+          9,
+          24,
+          6,
+          28
+        ],
+        "anthropic/claude-haiku-5.5": [
+          0,
+          0,
+          0,
+          33,
+          7,
+          5,
+          24,
+          7,
+          31
+        ],
+        "gemini-3.5-flash-lite": [
+          0,
+          0,
+          0,
+          28,
+          8,
+          7,
+          23,
+          7,
+          29
+        ],
+        "google/gemma-4-31B-it": [
+          0,
+          0,
+          0,
+          28,
+          7,
+          3,
+          30,
+          5,
+          18
+        ],
+        "mistralai/mistral-small-2603": [
+          0,
+          0,
+          0,
+          20,
+          4,
+          4,
+          26,
+          14,
+          20
+        ],
+        "moonshotai/Kimi-K2.6": [
+          0,
+          0,
+          0,
+          28,
+          7,
+          5,
+          19,
+          5,
+          26
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": [
+          0,
+          0,
+          0,
+          30,
+          1,
+          1,
+          23,
+          6,
+          18
+        ],
+        "poolside/laguna-xs-2.1": [
+          0,
+          0,
+          0,
+          34,
+          5,
+          2,
+          20,
+          3,
+          30
+        ]
+      },
+      "hybrid_exact_boundary": [
+        451,
+        731,
+        935
+      ]
+    }
+  },
+  "run_id": "tfidf_svm_s42",
+  "source_eval_report_rel": "baselines/tfidf_svm_s42/eval_report.json"
+}

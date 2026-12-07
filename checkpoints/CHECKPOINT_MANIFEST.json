@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "total_checkpoints": 35,
+  "flagship_count": 6,
+  "total_bytes": 5445692517,
+  "checkpoints": [
+    {
+      "run_id": "bilstm_crf_s42",
+      "tier": "Tier 2 (Deep Baseline)",
+      "backbone": "BiLSTM+CRF",
+      "source_rel_path": "baselines/bilstm_crf_s42/baseline_ckpt.pt",
+      "kaggle_rel_path": "baselines/bilstm_crf_s42/baseline_ckpt.pt",
+      "size_bytes": 12636965,
+      "sha256": "4940916ce80e7ff33ddd4ce0564a92b22be9f70354ec4eeef8ea86dded97d73f",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.5838213631558208,
+        "overall_macro_f1": 0.524581807608497,
+        "exact_boundary_f1": 0.39090794768611664,
+        "multiclass_ece_15bin": 0.3280396723679731,
+        "tpr_at_5pct_fpr": 0.3972209205191418
+      }
+    },
+    {
+      "run_id": "bilstm_crf_s43",
+      "tier": "Tier 2 (Deep Baseline)",
+      "backbone": "BiLSTM+CRF",
+      "source_rel_path": "baselines/bilstm_crf_s43/baseline_ckpt.pt",
+      "kaggle_rel_path": "baselines/bilstm_crf_s43/baseline_ckpt.pt",
+      "size_bytes": 12636965,
+      "sha256": "04f22c73fa77cc2652ccb679388b20a0f4aee35719a56630e1c52951636f5a28",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.5744034339275377,
+        "overall_macro_f1": 0.5211434729446497,
+        "exact_boundary_f1": 0.4210399178694366,
+        "multiclass_ece_15bin": 0.2964492100200354,
+        "tpr_at_5pct_fpr": 0.3688087039791365
+      }
+    },
+    {
+      "run_id": "bilstm_crf_s44",
+      "tier": "Tier 2 (Deep Baseline)",
+      "backbone": "BiLSTM+CRF",
+      "source_rel_path": "baselines/bilstm_crf_s44/baseline_ckpt.pt",
+      "kaggle_rel_path": "baselines/bilstm_crf_s44/baseline_ckpt.pt",
+      "size_bytes": 12636965,
+      "sha256": "42fb57424ec5a05e1752ec9e2a7641270307bced1d4f3ed2f52a72ca552fafe5",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.5711614386161601,
+        "overall_macro_f1": 0.5115405501621333,
+        "exact_boundary_f1": 0.403634224863794,
+        "multiclass_ece_15bin": 0.34469390010005935,
+        "tpr_at_5pct_fpr": 0.3980970232880341
+      }
+    },
+    {
+      "run_id": "textcnn_s42",
+      "tier": "Tier 2 (Deep Baseline)",
+      "backbone": "TextCNN+CRF",
+      "source_rel_path": "baselines/textcnn_s42/baseline_ckpt.pt",
+      "kaggle_rel_path": "baselines/textcnn_s42/baseline_ckpt.pt",
+      "size_bytes": 9559729,
+      "sha256": "8e4a0a25f7ae6199aa2d0ec9943c6d16e16df3dbb8e460f6f600d85573765993",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.6313023934935389,
+        "overall_macro_f1": 0.5632544049813034,
+        "exact_boundary_f1": 0.47234329743258063,
+        "multiclass_ece_15bin": 0.1949874143670236,
+        "tpr_at_5pct_fpr": 0.5088425256209124
+      }
+    },
+    {
+      "run_id": "textcnn_s43",
+      "tier": "Tier 2 (Deep Baseline)",
+      "backbone": "TextCNN+CRF",
+      "source_rel_path": "baselines/textcnn_s43/baseline_ckpt.pt",
+      "kaggle_rel_path": "baselines/textcnn_s43/baseline_ckpt.pt",
+      "size_bytes": 9559729,
+      "sha256": "7a0e3f429430fadd63b9fd28187784ac202f1c216110189ce969f7cecca80203",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.6491561586812019,
+        "overall_macro_f1": 0.5890771962686964,
+        "exact_boundary_f1": 0.5115504400812457,
+        "multiclass_ece_15bin": 0.22430998924882808,
+        "tpr_at_5pct_fpr": 0.5429901591247122
+      }
+    },
+    {
+      "run_id": "textcnn_s44",
+      "tier": "Tier 2 (Deep Baseline)",
+      "backbone": "TextCNN+CRF",
+      "source_rel_path": "baselines/textcnn_s44/baseline_ckpt.pt",
+      "kaggle_rel_path": "baselines/textcnn_s44/baseline_ckpt.pt",
+      "size_bytes": 9559729,
+      "sha256": "ea06c0b1690fa6ab4a660b28af09aa3ff82fa61ef48b206c855c2c92f1343920",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.6343162324734241,
+        "overall_macro_f1": 0.5727446849311338,
+        "exact_boundary_f1": 0.48432453234740297,
+        "multiclass_ece_15bin": 0.24035289312429906,
+        "tpr_at_5pct_fpr": 0.5078951121615289
+      }
+    },
+    {
+      "run_id": "qwen25-3b_dora_L4_bf16_s42",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_dora_L4_bf16_s42/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_dora_L4_bf16_s42/checkpoint.pt",
+      "size_bytes": 297473481,
+      "sha256": "05679ba7ca611cf695814f871eea58d75aacb56d900b3bcb2c98c7d23f8bd14d",
+      "is_flagship": true,
+      "metrics": {
+        "unseen_macro_f1": 0.7331496625722889,
+        "overall_macro_f1": 0.7175246424864056,
+        "exact_boundary_f1": 0.7109327983951856,
+        "multiclass_ece_15bin": 0.14929287029482402,
+        "tpr_at_5pct_fpr": 0.6946578105580571
+      }
+    },
+    {
+      "run_id": "qwen25-3b_dora_L4_bf16_s43",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_dora_L4_bf16_s43/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_dora_L4_bf16_s43/checkpoint.pt",
+      "size_bytes": 297473481,
+      "sha256": "78dd4ef1ec0e0de7e6e652420d858bf84756fc152b7d5976c2c588c8f41dad8d",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.716826806431812,
+        "overall_macro_f1": 0.692141995628853,
+        "exact_boundary_f1": 0.6813345593064495,
+        "multiclass_ece_15bin": 0.15139382445314375,
+        "tpr_at_5pct_fpr": 0.6304883763574499
+      }
+    },
+    {
+      "run_id": "qwen25-3b_dora_L4_bf16_s44",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_dora_L4_bf16_s44/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_dora_L4_bf16_s44/checkpoint.pt",
+      "size_bytes": 297473481,
+      "sha256": "828f18dd2ecca6ce179af95e941116f0a3e4d29962154bed0e58620c095c8944",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7354141974535394,
+        "overall_macro_f1": 0.6850190428208469,
+        "exact_boundary_f1": 0.657187503727649,
+        "multiclass_ece_15bin": 0.23480168574815047,
+        "tpr_at_5pct_fpr": 0.7056090951692101
+      }
+    },
+    {
+      "run_id": "qwen25-3b_gips_dora_L4_bf16_dir_s42",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_gips_dora_L4_bf16_dir_s42/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_gips_dora_L4_bf16_dir_s42/checkpoint.pt",
+      "size_bytes": 297473673,
+      "sha256": "6d4482061a0b0dc636dabee95912ed462cc2cfbe038dd05f0012dc8784c017fc",
+      "is_flagship": true,
+      "metrics": {
+        "unseen_macro_f1": 0.7536113456882951,
+        "overall_macro_f1": 0.6965516265360853,
+        "exact_boundary_f1": 0.6651455583637556,
+        "multiclass_ece_15bin": 0.1618530020416019,
+        "tpr_at_5pct_fpr": 0.7158574601169495
+      }
+    },
+    {
+      "run_id": "qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s42",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s42/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s42/checkpoint.pt",
+      "size_bytes": 299707327,
+      "sha256": "48e6fa6e5f4589fcae2f172c9ddc0274fd9ab226585f57682d75e64d1fbb0a0e",
+      "is_flagship": true,
+      "metrics": {
+        "unseen_macro_f1": 0.7487747390188899,
+        "overall_macro_f1": 0.721070988061587,
+        "exact_boundary_f1": 0.7000682654968274,
+        "multiclass_ece_15bin": 0.14863031963493223,
+        "tpr_at_5pct_fpr": 0.7172021759947841
+      }
+    },
+    {
+      "run_id": "qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s43",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s43/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s43/checkpoint.pt",
+      "size_bytes": 299707135,
+      "sha256": "276b8e0f27122d90155964665be3e98bf1f3a54447a9a2fc3d68a7fe9a988eb9",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.754116301129479,
+        "overall_macro_f1": 0.7126711213443301,
+        "exact_boundary_f1": 0.6794544315388693,
+        "multiclass_ece_15bin": 0.13250047751907723,
+        "tpr_at_5pct_fpr": 0.7114158228234958
+      }
+    },
+    {
+      "run_id": "qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s44",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s44/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_gips_dora_soft_L4_bf16_dir_cos_lam0p15_s44/checkpoint.pt",
+      "size_bytes": 299707135,
+      "sha256": "a8b3febb477f7116b0c4753d8b23a17e43b55b6c0a9534e0d4ef49eb67f27d7a",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7114515816297272,
+        "overall_macro_f1": 0.6733380784430998,
+        "exact_boundary_f1": 0.6688436643536066,
+        "multiclass_ece_15bin": 0.19085514471137502,
+        "tpr_at_5pct_fpr": 0.7053034779242476
+      }
+    },
+    {
+      "run_id": "qwen25-3b_gips_dora_soft_L4_nf4_dir_cos_lam0p15_s42",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_gips_dora_soft_L4_nf4_dir_cos_lam0p15_s42/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_gips_dora_soft_L4_nf4_dir_cos_lam0p15_s42/checkpoint.pt",
+      "size_bytes": 299707327,
+      "sha256": "dcb4ef6b5b91109e277141c6971f0a199fc83dd76ee13727ef2e0276ecff15a6",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7518283195202022,
+        "overall_macro_f1": 0.7083775006270546,
+        "exact_boundary_f1": 0.674713084731573,
+        "multiclass_ece_15bin": 0.15421735700763917,
+        "tpr_at_5pct_fpr": 0.6921008129418716
+      }
+    },
+    {
+      "run_id": "qwen25-3b_lora_L4_bf16_s42",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_lora_L4_bf16_s42/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_lora_L4_bf16_s42/checkpoint.pt",
+      "size_bytes": 297386262,
+      "sha256": "11d51f45bfccbe00792999656bf6a6d899a4f33d37e625012ee46ff180cb35e7",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7345266555413541,
+        "overall_macro_f1": 0.7134458816126611,
+        "exact_boundary_f1": 0.6994620018684966,
+        "multiclass_ece_15bin": 0.152919307866385,
+        "tpr_at_5pct_fpr": 0.6961960840243678
+      }
+    },
+    {
+      "run_id": "qwen25-3b_random_fixed_dora_L4_bf16_s42",
+      "tier": "Tier 3 (Decoder LLM)",
+      "backbone": "Qwen/Qwen2.5-3B",
+      "source_rel_path": "qwen25_3b/runs/qwen25-3b_random_fixed_dora_L4_bf16_s42/checkpoint.pt",
+      "kaggle_rel_path": "qwen25_3b/qwen25-3b_random_fixed_dora_L4_bf16_s42/checkpoint.pt",
+      "size_bytes": 297473609,
+      "sha256": "f7ebc7e3eb42c79e2286c48c3093bc6e88f1d5555c41b8878e97a0411e120086",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7317678996561843,
+        "overall_macro_f1": 0.6923130525590994,
+        "exact_boundary_f1": 0.6573227141515668,
+        "multiclass_ece_15bin": 0.14818111511509754,
+        "tpr_at_5pct_fpr": 0.6459526089525478
+      }
+    },
+    {
+      "run_id": "xlmr-large_dora_L4_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_dora_L4_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_dora_L4_s42/checkpoint.pt",
+      "size_bytes": 125683373,
+      "sha256": "8626bdb811ff34587edbe10bbf8eb9347032a733115f0c4cec3246283c721d7d",
+      "is_flagship": true,
+      "metrics": {
+        "unseen_macro_f1": 0.7654232498427542,
+        "overall_macro_f1": 0.7705854804519161,
+        "exact_boundary_f1": 0.7656394861154032,
+        "multiclass_ece_15bin": 0.11486680998458576,
+        "tpr_at_5pct_fpr": 0.7951141989772009
+      }
+    },
+    {
+      "run_id": "xlmr-large_dora_L4_s43",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_dora_L4_s43/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_dora_L4_s43/checkpoint.pt",
+      "size_bytes": 125683373,
+      "sha256": "701067a9b62d0995db9b08f17dd70ebc0dc15f687c7d73e31d9bbfb66229cb7e",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7750600081192148,
+        "overall_macro_f1": 0.7540810300161637,
+        "exact_boundary_f1": 0.7611506934983135,
+        "multiclass_ece_15bin": 0.14963659379352126,
+        "tpr_at_5pct_fpr": 0.8034269880401785
+      }
+    },
+    {
+      "run_id": "xlmr-large_dora_L4_s44",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_dora_L4_s44/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_dora_L4_s44/checkpoint.pt",
+      "size_bytes": 125683373,
+      "sha256": "ebe12d180afe3e4793a26b27c45bc8c5d9ac072c013002c89e5ec715ba244380",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7646508113975661,
+        "overall_macro_f1": 0.7545845010778608,
+        "exact_boundary_f1": 0.7581471811236824,
+        "multiclass_ece_15bin": 0.13046573670185824,
+        "tpr_at_5pct_fpr": 0.8001263217945844
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_L4_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_L4_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_L4_s42/checkpoint.pt",
+      "size_bytes": 125683565,
+      "sha256": "04c4f7ad52e36d65aad04d4dd89e5636137dcd7fcb941768a35a5516dbf506b9",
+      "is_flagship": true,
+      "metrics": {
+        "unseen_macro_f1": 0.7845366916452012,
+        "overall_macro_f1": 0.7494292375517159,
+        "exact_boundary_f1": 0.7403167290526923,
+        "multiclass_ece_15bin": 0.15156286283903586,
+        "tpr_at_5pct_fpr": 0.7963468551985493
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_L4_s43",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_L4_s43/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_L4_s43/checkpoint.pt",
+      "size_bytes": 125683565,
+      "sha256": "da0a8fafced9d39cae6c54002ae5b9485c42a7fc807ac99dcffd8daaefc64471",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.76143487680061,
+        "overall_macro_f1": 0.7600379816007835,
+        "exact_boundary_f1": 0.7767758300104254,
+        "multiclass_ece_15bin": 0.07252508924070065,
+        "tpr_at_5pct_fpr": 0.7584503168232106
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_L4_s44",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_L4_s44/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_L4_s44/checkpoint.pt",
+      "size_bytes": 125683565,
+      "sha256": "a83563f409b59e4467f2da5644c4f6b301813436a28c025f04c069423218c054",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7637277907796087,
+        "overall_macro_f1": 0.7381844401496583,
+        "exact_boundary_f1": 0.7523307751428541,
+        "multiclass_ece_15bin": 0.08025969717268279,
+        "tpr_at_5pct_fpr": 0.7605794502964487
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s42/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "5122adf49cb86cdb8e3fdfd1dc80d97acd9248d3c79045f7d2443ce0639ef3c2",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7820362733850291,
+        "overall_macro_f1": 0.759621417575015,
+        "exact_boundary_f1": 0.7595971456959625,
+        "multiclass_ece_15bin": 0.11354294453113899,
+        "tpr_at_5pct_fpr": 0.7851103278254314
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s43",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s43/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s43/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "274a2754eed925844d5d99498686e4fd01127a54f31d8b663638ea7151074a71",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7596543836030061,
+        "overall_macro_f1": 0.7441796769179437,
+        "exact_boundary_f1": 0.7440847959881468,
+        "multiclass_ece_15bin": 0.14806629884195882,
+        "tpr_at_5pct_fpr": 0.7955420631201483
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s44",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s44/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_const_lam0p15_s44/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "1a4f88f38bd9a2206a13e980805319071594db166ea380c471e07355658a1bc2",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7424192007996234,
+        "overall_macro_f1": 0.7504744557077174,
+        "exact_boundary_f1": 0.7437222373311576,
+        "multiclass_ece_15bin": 0.11088011318624144,
+        "tpr_at_5pct_fpr": 0.791650536867627
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_cos_lam0p0_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p0_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p0_s42/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "fe05d9e87b24ce123ed0b82a329b61ce5dde5a47336a5d91d7c91d81aa81d35f",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7767053947920827,
+        "overall_macro_f1": 0.7627050708030544,
+        "exact_boundary_f1": 0.7591881264631679,
+        "multiclass_ece_15bin": 0.1266937154556999,
+        "tpr_at_5pct_fpr": 0.7984454269472913
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s42/checkpoint.pt",
+      "size_bytes": 126539871,
+      "sha256": "66e1f1feef9d6fc9f3fbab470876ba28282344b87161ac3b839c0bdbde06cf06",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7793263377908414,
+        "overall_macro_f1": 0.7518842431223982,
+        "exact_boundary_f1": 0.7511137814154376,
+        "multiclass_ece_15bin": 0.12332205504899096,
+        "tpr_at_5pct_fpr": 0.7931480613679428
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s43",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s43/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s43/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "12bc401f25213b705a9e2bfa70f08c31eceaf44e6ae2a06f402855037f1319a4",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7424192181121764,
+        "overall_macro_f1": 0.7397924742876446,
+        "exact_boundary_f1": 0.7477748839316046,
+        "multiclass_ece_15bin": 0.15157330638722144,
+        "tpr_at_5pct_fpr": 0.8038141032171309
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s44",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s44/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p15_s44/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "0ecfe592314904ad1ff02e459f3c2232246caa174feef9f48a2da4af1fb9fe60",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7252112105313111,
+        "overall_macro_f1": 0.7521612937118926,
+        "exact_boundary_f1": 0.7484258343078167,
+        "multiclass_ece_15bin": 0.11498383857938588,
+        "tpr_at_5pct_fpr": 0.7724985228499827
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_dir_cos_lam0p5_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p5_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_dir_cos_lam0p5_s42/checkpoint.pt",
+      "size_bytes": 126539679,
+      "sha256": "3217865095c8b4c99ae6ebe44f5eaee131bc01a8f3c8b5abc2eacff1382be5f9",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7799160573979069,
+        "overall_macro_f1": 0.748736280697246,
+        "exact_boundary_f1": 0.749071715013653,
+        "multiclass_ece_15bin": 0.1206563031911776,
+        "tpr_at_5pct_fpr": 0.7819930319268149
+      }
+    },
+    {
+      "run_id": "xlmr-large_gips_dora_soft_L4_raw_cos_lam0p15_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_gips_dora_soft_L4_raw_cos_lam0p15_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_gips_dora_soft_L4_raw_cos_lam0p15_s42/checkpoint.pt",
+      "size_bytes": 126539871,
+      "sha256": "8a7bdec34c975df5c760e99942516c21ad434c561278b85ab0f218c36bfefc17",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7603313668661748,
+        "overall_macro_f1": 0.7376466531484004,
+        "exact_boundary_f1": 0.7520849473636239,
+        "multiclass_ece_15bin": 0.1287589494611934,
+        "tpr_at_5pct_fpr": 0.7818096615798374
+      }
+    },
+    {
+      "run_id": "xlmr-large_lora_L4_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_lora_L4_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_lora_L4_s42/checkpoint.pt",
+      "size_bytes": 125625926,
+      "sha256": "f246b275f22ab731cedeb48d1a9f0618b260e4187e088069581fae2728c9906a",
+      "is_flagship": true,
+      "metrics": {
+        "unseen_macro_f1": 0.77183688023834,
+        "overall_macro_f1": 0.7605538532802822,
+        "exact_boundary_f1": 0.7604188366865852,
+        "multiclass_ece_15bin": 0.10266599675524891,
+        "tpr_at_5pct_fpr": 0.7899288930543388
+      }
+    },
+    {
+      "run_id": "xlmr-large_lora_L4_s43",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_lora_L4_s43/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_lora_L4_s43/checkpoint.pt",
+      "size_bytes": 125625926,
+      "sha256": "b5aec6212e26b65adc6bb0f2f2515d8094236ba6f409a58e8ce3dd48249a0027",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7717912763894936,
+        "overall_macro_f1": 0.755914223694373,
+        "exact_boundary_f1": 0.7628155826784819,
+        "multiclass_ece_15bin": 0.14470367358842132,
+        "tpr_at_5pct_fpr": 0.7987917931582487
+      }
+    },
+    {
+      "run_id": "xlmr-large_lora_L4_s44",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_lora_L4_s44/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_lora_L4_s44/checkpoint.pt",
+      "size_bytes": 125625926,
+      "sha256": "1ee2ba871250b1a212422268141340d9cfe445221adb821bcdf0c398ad8d3948",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7663537025461068,
+        "overall_macro_f1": 0.7542662854536224,
+        "exact_boundary_f1": 0.750231056116735,
+        "multiclass_ece_15bin": 0.12545219567381388,
+        "tpr_at_5pct_fpr": 0.7872903975061633
+      }
+    },
+    {
+      "run_id": "xlmr-large_random_fixed_dora_L4_s42",
+      "tier": "Tier 3 (PEFT Encoder)",
+      "backbone": "FacebookAI/xlm-roberta-large",
+      "source_rel_path": "xlmr_large/runs/xlmr-large_random_fixed_dora_L4_s42/checkpoint.pt",
+      "kaggle_rel_path": "xlmr_large/xlmr-large_random_fixed_dora_L4_s42/checkpoint.pt",
+      "size_bytes": 125683437,
+      "sha256": "bbe63b2609c0958d4db51d971d8b62b668f7be9ad3097d21a34d4a5aae3660eb",
+      "is_flagship": false,
+      "metrics": {
+        "unseen_macro_f1": 0.7696979063814374,
+        "overall_macro_f1": 0.7212894900042723,
+        "exact_boundary_f1": 0.7067907345080182,
+        "multiclass_ece_15bin": 0.11425921580844028,
+        "tpr_at_5pct_fpr": 0.7713066155946293
+      }
+    }
+  ]
+}

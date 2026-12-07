@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "seen_models": [
+    "meta-llama/Llama-3.3-70B-Instruct",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "gpt-6-luna"
+  ],
+  "unseen_models": [
+    "google/gemma-4-31B-it",
+    "Qwen/Qwen3.8-27B",
+    "anthropic/claude-haiku-5.5",
+    "gemini-3.5-flash-lite",
+    "MiniMaxAI/MiniMax-M3",
+    "mistralai/mistral-small-2603"
+  ],
+  "train_anchor_chunks": 1000,
+  "dev_anchor_chunks": 500,
+  "test_matched_chunks": 800,
+  "p_interventions": ["p_light", "p_medium", "p_heavy"],
+  "include_g_independent": true,
+  "match_unseen_models_on_test": true,
+  "length_tiers": {
+    "short_max_tokens": 96,
+    "medium_max_tokens": 160
+  },
+  "topic_fallback": "computer_science_and_information_technology"
+}

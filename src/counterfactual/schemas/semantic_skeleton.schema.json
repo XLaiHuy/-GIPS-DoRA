@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SemanticSkeleton",
+  "description": "Schema for extracted semantic skeleton used for independent AI generation (G)",
+  "type": "object",
+  "required": [
+    "source_passage_id",
+    "source_document_id",
+    "topic_cluster",
+    "target_length_bucket",
+    "key_entities",
+    "core_assertions",
+    "numeric_constraints"
+  ],
+  "properties": {
+    "source_passage_id": {
+      "type": "string",
+      "description": "Unique identifier of the parent human passage"
+    },
+    "source_document_id": {
+      "type": "string",
+      "description": "Identifier of the source thesis"
+    },
+    "thesis_title": {
+      "type": ["string", "null"],
+      "description": "Title of the thesis document"
+    },
+    "section_heading": {
+      "type": ["string", "null"],
+      "description": "Section heading if available"
+    },
+    "topic_cluster": {
+      "type": "string",
+      "description": "Canonical CS topic cluster (e.g. software_engineering, artificial_intelligence)"
+    },
+    "target_length_bucket": {
+      "type": "string",
+      "enum": ["64-127", "128-255", "256-512", ">512"]
+    },
+    "target_tokens": {
+      "type": "integer",
+      "minimum": 32
+    },
+    "target_sentences": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "key_entities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Key technical terms, algorithms, frameworks, and domain concepts"
+    },
+    "core_assertions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Deprecated compatibility field; new records use structured core_claims"
+    },
+    "core_claims": {
+      "type": "array",
+      "description": "Source-grounded semantic fact tuples; extraction evidence is removed before G generation",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "source_sentence_index",
+          "subject",
+          "relation",
+          "object",
+          "polarity",
+          "qualifiers",
+          "entities",
+          "numeric_constraints"
+        ],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "source_sentence_index": { "type": "integer", "minimum": 0 },
+          "subject": { "type": "string", "minLength": 1 },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "is_a", "means", "abbreviation_of", "describes", "proposed_by", "proposed_in",
+              "refers_to", "has_property", "has_part", "part_of", "contains", "connected_to",
+              "collects", "shares", "communicates_with", "used_for", "limited_by", "occurs_in",
+              "enables", "requires", "causes", "affects", "compared_with", "contrasts_with",
+              "studied_by", "measured_by", "other"
+            ]
+          },
+          "relation_detail": { "type": "string", "minLength": 1 },
+          "object": { "type": "string", "minLength": 1 },
+          "polarity": { "type": "string", "enum": ["affirmed", "negated", "mixed"] },
+          "qualifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "value"],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": ["time", "place", "condition", "manner", "purpose", "scope", "degree", "cause", "result", "other"]
+                },
+                "value": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "entities": { "type": "array", "items": { "type": "string" } },
+          "numeric_constraints": { "type": "array", "items": { "type": "string" } },
+          "evidence_span": { "type": "string", "minLength": 1, "description": "Extraction-only; removed before storage or G prompting" },
+          "mock_placeholder": { "type": "boolean" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "relation": { "const": "other" } }, "required": ["relation"] },
+            "then": { "required": ["relation_detail"] },
+            "else": { "not": { "required": ["relation_detail"] } }
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "numeric_constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Numeric values, version numbers, benchmarks, percentages"
+    },
+    "extractor_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
