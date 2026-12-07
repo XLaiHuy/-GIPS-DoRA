@@ -8,8 +8,8 @@
 [![Data License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data%20License-CC%20BY--NC--SA%204.0-orange.svg)](docs/DATASETS.md)
 [![Benchmark](https://img.shields.io/badge/Benchmark-372%2C545%20Sentences%20%7C%2014%20LLMs-2E8B57.svg)](docs/DATASETS.md)
 [![Verified Study](https://img.shields.io/badge/Study-38%20Runs%20%7C%2010k%20Bootstrap-6A4C93.svg)](docs/RESULTS_AND_ABLATIONS.md)
-[![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Dataset%20(10%2F10)-20BEFF.svg)](https://www.kaggle.com/datasets/XLaiHuy/gips-dora-vietnamese-hpg-benchmark)
-[![Kaggle Checkpoints](https://img.shields.io/badge/Kaggle-35%20Checkpoints-20BEFF.svg)](https://www.kaggle.com/datasets/XLaiHuy/gips-dora-vietnamese-checkpoints)
+[![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Dataset%20(10%2F10)-20BEFF.svg)](https://www.kaggle.com/datasets/huyzzz2109/gips-dora-vietnamese-hpg-benchmark)
+[![Kaggle Checkpoints](https://img.shields.io/badge/Kaggle-35%20Checkpoints-20BEFF.svg)](https://www.kaggle.com/datasets/huyzzz2109/gips-dora-vietnamese-checkpoints)
 
 This repository contains the official clean release of **GIPS-DoRA**: core implementation, automated test/audit suites, 3D CVPR-grade vector architecture figures (rendered with native `pdflatex` math), all **38-run** empirical tables (`10,000`-resample document-cluster bootstrap), SHA-256 checkpoint manifests, and Kaggle Dataset (`Usability 10/10`) packaging scripts. Large datasets and `.pt` checkpoints are hosted externally on Kaggle / GitHub Releases so Git clones stay lightweight (`< 15 MB`).
 
@@ -83,10 +83,10 @@ Deep-dive derivations: [`docs/METHOD_AND_NOVELTY.md`](docs/METHOD_AND_NOVELTY.md
 
 ```bash
 # 1. Benchmark Dataset (pre-split train/dev/test H/P/G + Hybrids + CSV summaries + Croissant, ~180–290 MB)
-kaggle datasets download -d XLaiHuy/gips-dora-vietnamese-hpg-benchmark -p data/kaggle_hpg --unzip
+kaggle datasets download -d huyzzz2109/gips-dora-vietnamese-hpg-benchmark -p data/kaggle_hpg --unzip
 
 # 2. All 35 Trained Checkpoints Archive (~5.19 GiB)
-kaggle datasets download -d XLaiHuy/gips-dora-vietnamese-checkpoints -p checkpoints/kaggle_all --unzip
+kaggle datasets download -d huyzzz2109/gips-dora-vietnamese-checkpoints -p checkpoints/kaggle_all --unzip
 ```
 
 ---

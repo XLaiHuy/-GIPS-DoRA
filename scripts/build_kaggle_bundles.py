@@ -229,7 +229,7 @@ def _write_csv(path: Path, fieldnames: List[str], rows: Iterable[Dict[str, Any]]
             writer.writerow(row)
 
 
-def _build_croissant_jsonld(kaggle_user: str, dataset_stats: Dict[str, Any]) -> Dict[str, Any]:
+def _build_croissant_jsonld(kaggle_user: str, dataset_stats: Dict[str, Any], github_user: str = "XLaiHuy") -> Dict[str, Any]:
     """Generate MLCommons Croissant 1.0 JSON-LD metadata for Kaggle / HuggingFace / Google Dataset Search."""
     slug = f"{kaggle_user}/gips-dora-vietnamese-hpg-benchmark"
 
@@ -364,9 +364,9 @@ def _build_croissant_jsonld(kaggle_user: str, dataset_stats: Dict[str, Any]) -> 
         "url": f"https://www.kaggle.com/datasets/{slug}",
         "version": "1.0.0",
         "inLanguage": "vi",
-        "creator": {"@type": "Person", "name": kaggle_user, "url": f"https://github.com/{kaggle_user}"},
+        "creator": {"@type": "Person", "name": github_user, "url": f"https://github.com/{github_user}"},
         "citeAs": (
-            f"@misc{{gips_dora_vietnamese_2026, author={{{kaggle_user}}}, "
+            f"@misc{{gips_dora_vietnamese_2026, author={{{github_user}}}, "
             "title={GIPS-DoRA Vietnamese Academic AI-Text Provenance & Hybrid Segmentation Benchmark}, year={2026}}"
         ),
         "distribution": distributions,
@@ -374,7 +374,7 @@ def _build_croissant_jsonld(kaggle_user: str, dataset_stats: Dict[str, Any]) -> 
     }
 
 
-def _build_datasheet_md(human_stats: Dict[str, Any], cf_counts: Counter[str], hyb_counts: Counter[str], total_sents: int, kaggle_user: str) -> str:
+def _build_datasheet_md(human_stats: Dict[str, Any], cf_counts: Counter[str], hyb_counts: Counter[str], total_sents: int, kaggle_user: str, github_user: str = "XLaiHuy") -> str:
     return f"""# Datasheet: GIPS-DoRA Vietnamese Academic AI-Text Provenance & Hybrid Benchmark
 
 Prepared following **Datasheets for Datasets** (Gebru et al., *Communications of the ACM*, 2021) and **Data Statements for Natural Language Processing** (Bender & Friedman, *TACL*, 2018).
@@ -383,7 +383,7 @@ Prepared following **Datasheets for Datasets** (Gebru et al., *Communications of
 
 ## 1. Motivation
 - **Purpose:** Enable rigorous, leakage-free evaluation of sentence-level AI-text provenance classification (**H** = Human, **P** = AI-Paraphrased, **G** = AI-Generated) and mixed-authorship boundary localization in **Academic Vietnamese** (`vi`).
-- **Creators & Codebase:** Built for the **GIPS-DoRA** project (`https://github.com/{kaggle_user}/-GIPS-DoRA`).
+- **Creators & Codebase:** Built for the **GIPS-DoRA** project (`https://github.com/{github_user}/-GIPS-DoRA`).
 
 ## 2. Composition
 - **Size & Split Counts:** `{total_sents:,}` total labeled sentences across `{sum(human_stats[s]['passages'] for s in ('train','dev','test')):,}` human passages (`370` CS theses), `{sum(cf_counts.values()):,}` paired counterfactuals, `{sum(hyb_counts.values()):,}` 7-pattern hybrid sequences, plus `624` non-CS OOD sanity passages (`9` docs under `ood_non_cs/`).
@@ -415,7 +415,7 @@ Prepared following **Datasheets for Datasets** (Gebru et al., *Communications of
 """
 
 
-def _build_dataset_bundle(kaggle_user: str) -> Dict[str, Any]:
+def _build_dataset_bundle(kaggle_user: str, github_user: str = "XLaiHuy") -> Dict[str, Any]:
     DATASET_BUNDLE.mkdir(parents=True, exist_ok=True)
     human_out = DATASET_BUNDLE / "human"
     cf_out = DATASET_BUNDLE / "counterfactual"
@@ -613,13 +613,13 @@ def _build_dataset_bundle(kaggle_user: str) -> Dict[str, Any]:
 
     # 7. Write DATASHEET.md, DATA_CARD.md, croissant.jsonld, and full Kaggle 10/10 dataset-metadata.json
     (DATASET_BUNDLE / "DATASHEET.md").write_text(
-        _build_datasheet_md(human_stats, cf_counts, hyb_counts, total_sents, kaggle_user),
+        _build_datasheet_md(human_stats, cf_counts, hyb_counts, total_sents, kaggle_user, github_user),
         encoding="utf-8",
     )
 
     data_card = f"""# GIPS-DoRA Vietnamese Academic AI-Text Provenance & Hybrid Benchmark
 
-> Official Kaggle Dataset for **GIPS-DoRA** (`https://github.com/{kaggle_user}/-GIPS-DoRA`). Complete 7-section ethics & collection documentation in [`DATASHEET.md`](DATASHEET.md) and machine-readable MLCommons Croissant metadata in [`croissant.jsonld`](croissant.jsonld).
+> Official Kaggle Dataset for **GIPS-DoRA** (`https://github.com/{github_user}/-GIPS-DoRA`). Complete 7-section ethics & collection documentation in [`DATASHEET.md`](DATASHEET.md) and machine-readable MLCommons Croissant metadata in [`croissant.jsonld`](croissant.jsonld).
 
 ## 1. Quick Summary
 - **Language & Domain:** Academic Vietnamese (`vi`), `370` Computer Science theses (`2007–2022`, pre-ChatGPT) + `9` non-CS OOD documents.
@@ -645,7 +645,7 @@ python scripts/train_gips_dora.py \\
 """
     (DATASET_BUNDLE / "DATA_CARD.md").write_text(data_card, encoding="utf-8")
 
-    croissant = _build_croissant_jsonld(kaggle_user, dataset_stats)
+    croissant = _build_croissant_jsonld(kaggle_user, dataset_stats, github_user)
     (DATASET_BUNDLE / "croissant.jsonld").write_text(
         json.dumps(croissant, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -663,7 +663,7 @@ python scripts/train_gips_dora.py \\
         "- **7 Symmetric Hybrid Patterns:** `53,976` mixed sequences (`H-P`, `P-H`, `H-G`, `G-H`, `H-P-H`, `H-G-H`, `H-P-G-H`) audited against surface-length shortcuts (`0.2908` length-only F1).\n\n"
         "### Provenance, Ethics & Schema\n"
         "- Covers, author names, student IDs, original PDF filenames, and internal extraction bounding boxes are completely stripped (**Zero-PII Verified**).\n"
-        "- Code & 3D architecture figures: `https://github.com/" + kaggle_user + "/-GIPS-DoRA`\n"
+        "- Code & 3D architecture figures: `https://github.com/" + github_user + "/-GIPS-DoRA`\n"
         "- Includes MLCommons `croissant.jsonld`, Gebru et al. `DATASHEET.md`, and `SHA256SUMS.txt`."
     )
     metadata = {
@@ -673,7 +673,7 @@ python scripts/train_gips_dora.py \\
         "description": kaggle_desc,
         "isPrivate": True,
         "licenses": [{"name": "CC-BY-NC-SA-4.0"}],
-        "keywords": ["nlp", "text", "vietnamese", "llm", "deep learning", "linguistics", "education", "text mining"],
+        "keywords": ["nlp", "text", "deep learning", "linguistics", "education"],
         "resources": [
             {
                 "path": "benchmark_overview.csv",
@@ -717,8 +717,8 @@ python scripts/train_gips_dora.py \\
                 "description": "Symmetric 7-pattern hybrid sequences with sentence_labels and boundary_indices (plus train.jsonl & dev.jsonl).",
             },
             {
-                "path": "human/train.jsonl.gz",
-                "description": "Sanitized pre-ChatGPT Vietnamese CS thesis passages (plus dev.jsonl.gz & test.jsonl.gz).",
+                "path": "human/train.jsonl",
+                "description": "Sanitized pre-ChatGPT Vietnamese CS thesis passages (plus dev.jsonl & test.jsonl).",
             },
             {
                 "path": "croissant.jsonld",
@@ -734,7 +734,7 @@ python scripts/train_gips_dora.py \\
     return dataset_stats
 
 
-def _build_checkpoints_bundles(kaggle_user: str) -> Dict[str, Any]:
+def _build_checkpoints_bundles(kaggle_user: str, github_user: str = "XLaiHuy") -> Dict[str, Any]:
     manifest = json.loads(CKPT_MANIFEST_PATH.read_text(encoding="utf-8"))
     CKPT_BUNDLE.mkdir(parents=True, exist_ok=True)
     FLAGSHIP_BUNDLE.mkdir(parents=True, exist_ok=True)
@@ -780,7 +780,7 @@ def _build_checkpoints_bundles(kaggle_user: str) -> Dict[str, Any]:
         "`CHECKPOINT_MANIFEST.json` and `SHA256SUMS.txt`.\n\n"
         "### Paired Resources\n"
         f"- **Dataset Bundle:** `{kaggle_user}/gips-dora-vietnamese-hpg-benchmark`\n"
-        f"- **Code & Evaluation CLI:** `https://github.com/{kaggle_user}/-GIPS-DoRA`\n"
+        f"- **Code & Evaluation CLI:** `https://github.com/{github_user}/-GIPS-DoRA`\n"
         "- **Permitted Use:** Non-commercial academic research (`CC-BY-NC-SA-4.0`)."
     )
     ckpt_meta = {
@@ -790,7 +790,7 @@ def _build_checkpoints_bundles(kaggle_user: str) -> Dict[str, Any]:
         "description": ckpt_desc,
         "isPrivate": True,
         "licenses": [{"name": "CC-BY-NC-SA-4.0"}],
-        "keywords": ["pytorch", "nlp", "vietnamese", "peft", "pretrained models", "llm"],
+        "keywords": ["pytorch", "nlp", "text", "deep learning", "education"],
         "resources": [
             {
                 "path": "CHECKPOINT_MANIFEST.json",
@@ -950,15 +950,16 @@ def verify_bundles() -> Dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build and verify Kaggle Usability-10/10 & GitHub-Release bundles.")
-    parser.add_argument("--kaggle-user", default="XLaiHuy", help="Kaggle username handle for dataset slugs.")
+    parser.add_argument("--kaggle-user", default="huyzzz2109", help="Kaggle username handle for dataset slugs.")
+    parser.add_argument("--github-user", default="XLaiHuy", help="GitHub username handle for repo links and citation.")
     parser.add_argument("--verify", action="store_true", help="Run parity, Zero-PII, schema, Croissant & SHA-256 verification.")
     parser.add_argument("--verify-only", action="store_true", help="Skip building and only verify existing bundles.")
     args = parser.parse_args()
 
     out: Dict[str, Any] = {}
     if not args.verify_only:
-        out["dataset_stats"] = _build_dataset_bundle(args.kaggle_user)
-        out["checkpoint_bundles"] = _build_checkpoints_bundles(args.kaggle_user)
+        out["dataset_stats"] = _build_dataset_bundle(args.kaggle_user, args.github_user)
+        out["checkpoint_bundles"] = _build_checkpoints_bundles(args.kaggle_user, args.github_user)
     if args.verify or args.verify_only:
         out["verify"] = verify_bundles()
     print(json.dumps(out, indent=2, ensure_ascii=False))
