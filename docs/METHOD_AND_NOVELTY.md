@@ -31,7 +31,7 @@ $$\Delta h_i^{(g,m)} = h^{(m)}\!\big(x_{\text{AI}, i}^{(g)}\big) - h^{(m)}\!\big
 Subtracting representations of paired human/AI versions on identical underlying content cancels topic and discipline variance, isolating the pure transition shift from human prose to LLM prose. *(Each intervention tier `p_light`, `p_medium`, `p_heavy`, `g_independent` is kept as an individual row rather than averaged per passage so opposing directions do not cancel.)*
 
 ### 3.2 Tikhonov-Damped Spherical L2 Normalization
-Heavily rewritten or independent texts (`G`) typically produce much larger $\|\Delta h\|_2$ norms than light paraphrases (`p_light`). To prevent large-norm examples from dominating singular vectors, `normalize_pair_diff_rows(..., directional=True)` ([`src/models/gips.py`](../src/models/gips.py)) applies zero-safe Tikhonov-damped spherical normalization:
+Heavily rewritten or independent texts (`G`) typically produce much larger $`\lVert \Delta h \rVert_2`$ norms than light paraphrases (`p_light`). To prevent large-norm examples from dominating singular vectors, `normalize_pair_diff_rows(..., directional=True)` ([`src/models/gips.py`](../src/models/gips.py)) applies zero-safe Tikhonov-damped spherical normalization:
 $$\widetilde{\Delta h} = \frac{\Delta h}{\sqrt{\|\Delta h\|_2^2 + \tau^2}}, \qquad \tau = \max\!\big(0.1 \cdot \operatorname{median}(\|\Delta h\|_2),\, 10^{-6}\big)$$
 Zero rows stay `0`, tiny noisy perturbations are damped smoothly by $\tau$, and `p_light` vs. `G` directional shifts contribute equitably.
 

@@ -40,16 +40,16 @@ Tài liệu tóm tắt ngắn gọn toàn bộ hệ thống nghiên cứu **Phá
 | Tier 3: `XLM-R-large` | `lora` | 0.7718 | 0.7606 | 0.7604 | **0.1027** | 0.7899 | 12.79% |
 | Tier 3: `XLM-R-large` | `dora` | 0.7654 | **0.7706** | **0.7656** | 0.1149 | 0.7951 | 12.81% |
 | Tier 3: `XLM-R-large` | **`gips_dora` (hard)** | **0.7845** | 0.7494 | 0.7403 | 0.1516 | **0.7963** | **100.00%** |
-| Tier 3: `XLM-R-large` | `gips_soft [dir+const, \lambda=0.15]` | 0.7820 | 0.7596 | 0.7596 | 0.1135 | 0.7851 | 44.80% |
+| Tier 3: `XLM-R-large` | `gips_soft [dir+const, λ=0.15]` | 0.7820 | 0.7596 | 0.7596 | 0.1135 | 0.7851 | 44.80% |
 | Tier 3: `Qwen2.5-3B` | `lora` (`bf16`) | 0.7345 | 0.7134 | 0.6995 | 0.1529 | 0.6962 | 7.05% |
 | Tier 3: `Qwen2.5-3B` | `dora` (`bf16`) | 0.7331 | 0.7175 | **0.7109** | 0.1493 | 0.6947 | 6.75% |
 | Tier 3: `Qwen2.5-3B` | **`gips_dora` (hard, `bf16`)** | **0.7536** | 0.6966 | 0.6651 | 0.1619 | 0.7159 | **100.00%** |
-| Tier 3: `Qwen2.5-3B` | `gips_soft [dir+cos, \lambda=0.15, bf16]` | 0.7488 | **0.7211** | 0.7001 | **0.1486** | **0.7172** | 48.09% |
+| Tier 3: `Qwen2.5-3B` | `gips_soft [dir+cos, λ=0.15, bf16]` | 0.7488 | **0.7211** | 0.7001 | **0.1486** | **0.7172** | 48.09% |
 
 ### 3.2 Tóm tắt Ablation & Độ ổn định Đa-Seed (`{42, 43, 44}`)
 - **Chuẩn hóa cầu đệm Tikhonov (`dir` vs `raw`):** Bỏ chuẩn hóa trên `XLM-R` (`raw+cos`) làm tụt `0.0190` Unseen OOD F1 (`0.7603` vs `0.7793`) và giảm Overall F1 (`0.7376` vs `0.7519`), chứng minh tầm quan trọng của việc cân bằng `p_light` và `G`.
 - **Đối chứng ngẫu nhiên (`random_fixed_dora`):** Đóng băng $A$ vào ma trận ngẫu nhiên chỉ giữ `1.42%` (`XLM-R`) và `1.06%` (`Qwen`) không gian $Q_{\text{GIPS}}$, khiến Overall F1 của `XLM-R` tụt xuống `0.7213` (Exact Bnd `0.7068`) và `TPR@5% FPR` của `Qwen` giảm mạnh về `0.6460`.
-- **Lịch $\lambda$ & Lượng tử hóa `NF4`:** Không phạt trôi (`\lambda=0.0`) làm `XLM-R` tụt giữ không gian con còn `27.12%`, `\lambda=0.5` đẩy lên `63.31%` (`0.7799` OOD F1); còn `Qwen2.5-3B gips_soft` chạy trên **4-bit `NF4`** vẫn đạt `0.7518` Unseen OOD F1 (`51.10%` retention).
+- **Lịch $\lambda$ & Lượng tử hóa `NF4`:** Không phạt trôi (`λ=0.0`) làm `XLM-R` tụt giữ không gian con còn `27.12%`, `λ=0.5` đẩy lên `63.31%` (`0.7799` OOD F1); còn `Qwen2.5-3B gips_soft` chạy trên **4-bit `NF4`** vẫn đạt `0.7518` Unseen OOD F1 (`51.10%` retention).
 - **Độ ổn định đa-seed (`{42, 43, 44}`, chi tiết tại [`RESULTS_AND_ABLATIONS.md`](RESULTS_AND_ABLATIONS.md)):** Trên 3 seed, `XLM-R Hard` đạt **ECE trung bình thấp nhất nghiên cứu (`0.1014`, Binary AI `0.0554`)** đồng hạng OOD F1 với `LoRA`/`DoRA` (`0.7699` vs `0.7700 / 0.7684`, `p > 0.65`); còn `Qwen2.5-3B Soft` vượt `DoRA` có ý nghĩa thống kê (`0.7381` vs `0.7285`, **$\Delta = +0.0097$, $p = 0.0004$** trên `10,000` lần bootstrap cụm tài liệu), giảm ECE (`0.1785 → 0.1573`) và tăng `TPR@5% FPR` (`0.6769 → 0.7113`).
 
 ---
