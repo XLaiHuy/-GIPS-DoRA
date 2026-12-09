@@ -383,7 +383,7 @@ Prepared following **Datasheets for Datasets** (Gebru et al., *Communications of
 
 ## 1. Motivation
 - **Purpose:** Enable rigorous, leakage-free evaluation of sentence-level AI-text provenance classification (**H** = Human, **P** = AI-Paraphrased, **G** = AI-Generated) and mixed-authorship boundary localization in **Academic Vietnamese** (`vi`).
-- **Creators & Codebase:** Built for the **GIPS-DoRA** project (`https://github.com/{github_user}/-GIPS-DoRA`).
+- **Creators & Codebase:** Built for the **GIPS-DoRA** project (`https://github.com/{github_user}/GIPS-DoRA`).
 
 ## 2. Composition
 - **Size & Split Counts:** `{total_sents:,}` total labeled sentences across `{sum(human_stats[s]['passages'] for s in ('train','dev','test')):,}` human passages (`370` CS theses), `{sum(cf_counts.values()):,}` paired counterfactuals, `{sum(hyb_counts.values()):,}` 7-pattern hybrid sequences, plus `624` non-CS OOD sanity passages (`9` docs under `ood_non_cs/`).
@@ -619,7 +619,7 @@ def _build_dataset_bundle(kaggle_user: str, github_user: str = "XLaiHuy") -> Dic
 
     data_card = f"""# GIPS-DoRA Vietnamese Academic AI-Text Provenance & Hybrid Benchmark
 
-> Official Kaggle Dataset for **GIPS-DoRA** (`https://github.com/{github_user}/-GIPS-DoRA`). Complete 7-section ethics & collection documentation in [`DATASHEET.md`](DATASHEET.md) and machine-readable MLCommons Croissant metadata in [`croissant.jsonld`](croissant.jsonld).
+> Official Kaggle Dataset for **GIPS-DoRA** (`https://github.com/{github_user}/GIPS-DoRA`). Complete 7-section ethics & collection documentation in [`DATASHEET.md`](DATASHEET.md) and machine-readable MLCommons Croissant metadata in [`croissant.jsonld`](croissant.jsonld).
 
 ## 1. Quick Summary
 - **Language & Domain:** Academic Vietnamese (`vi`), `370` Computer Science theses (`2007–2022`, pre-ChatGPT) + `9` non-CS OOD documents.
@@ -663,7 +663,7 @@ python scripts/train_gips_dora.py \\
         "- **7 Symmetric Hybrid Patterns:** `53,976` mixed sequences (`H-P`, `P-H`, `H-G`, `G-H`, `H-P-H`, `H-G-H`, `H-P-G-H`) audited against surface-length shortcuts (`0.2908` length-only F1).\n\n"
         "### Provenance, Ethics & Schema\n"
         "- Covers, author names, student IDs, original PDF filenames, and internal extraction bounding boxes are completely stripped (**Zero-PII Verified**).\n"
-        "- Code & 3D architecture figures: `https://github.com/" + github_user + "/-GIPS-DoRA`\n"
+        "- Code & 3D architecture figures: `https://github.com/" + github_user + "/GIPS-DoRA`\n"
         "- Includes MLCommons `croissant.jsonld`, Gebru et al. `DATASHEET.md`, and `SHA256SUMS.txt`."
     )
     metadata = {
@@ -780,7 +780,7 @@ def _build_checkpoints_bundles(kaggle_user: str, github_user: str = "XLaiHuy") -
         "`CHECKPOINT_MANIFEST.json` and `SHA256SUMS.txt`.\n\n"
         "### Paired Resources\n"
         f"- **Dataset Bundle:** `{kaggle_user}/gips-dora-vietnamese-hpg-benchmark`\n"
-        f"- **Code & Evaluation CLI:** `https://github.com/{github_user}/-GIPS-DoRA`\n"
+        f"- **Code & Evaluation CLI:** `https://github.com/{github_user}/GIPS-DoRA`\n"
         "- **Permitted Use:** Non-commercial academic research (`CC-BY-NC-SA-4.0`)."
     )
     ckpt_meta = {

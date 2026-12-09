@@ -154,7 +154,8 @@ def test_architecture_diagrams_pass_vector_audit() -> None:
 def test_international_github_release_files_and_readme_links() -> None:
     license_txt = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "MIT License" in license_txt
-    assert "CC-BY-NC-SA-4.0" in license_txt
+    data_license_txt = (REPO_ROOT / "LICENSE-DATA.md").read_text(encoding="utf-8")
+    assert "CC-BY-NC-SA-4.0" in data_license_txt
 
     cff_txt = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert "cff-version: 1.2.0" in cff_txt

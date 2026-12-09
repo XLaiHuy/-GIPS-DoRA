@@ -131,9 +131,10 @@ Complete per-generator breakdowns (`9` unseen LLMs), matched-support/non-Qwen co
 ## Repository Structure
 
 ```text
--GIPS-DoRA/
+GIPS-DoRA/
 ├── README.md                          # Project overview, visual gallery & quickstart
-├── LICENSE                            # MIT License (code/figures; Kaggle data CC-BY-NC-SA-4.0)
+├── LICENSE                            # MIT License (code & figures)
+├── LICENSE-DATA.md                    # CC-BY-NC-SA-4.0 notice (Kaggle data & checkpoints)
 ├── CITATION.cff                       # GitHub/Zotero academic citation metadata (v1.2.0)
 ├── requirements.txt                   # Locked core dependencies
 ├── pytest.ini                         # Pytest configuration
@@ -163,8 +164,8 @@ Complete per-generator breakdowns (`9` unseen LLMs), matched-support/non-Qwen co
 ## Installation & Evaluation
 
 ```bash
-git clone https://github.com/XLaiHuy/-GIPS-DoRA.git
-cd -GIPS-DoRA
+git clone https://github.com/XLaiHuy/GIPS-DoRA.git
+cd GIPS-DoRA
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
@@ -208,7 +209,7 @@ For full multi-seed reproduction, table aggregation, $\mathcal{R}_{\text{GIPS}}$
 ## Licensing & Citation
 
 - **Source Code & Paper Figures:** Released under the [MIT License](LICENSE).
-- **Benchmark Dataset & Trained Checkpoints (Kaggle):** Released strictly for **non-commercial academic research** under [`CC-BY-NC-SA-4.0`](docs/DATASETS.md). All pre-ChatGPT thesis excerpts (`2007–2022`) are anonymized via irreversible `SHA-256` `document_id`s with zero personal metadata or raw PDFs redistributed.
+- **Benchmark Dataset & Trained Checkpoints (Kaggle):** Released strictly for **non-commercial academic research** under [`CC-BY-NC-SA-4.0`](LICENSE-DATA.md) (see [`docs/DATASETS.md`](docs/DATASETS.md)). All pre-ChatGPT thesis excerpts (`2007–2022`) are anonymized via irreversible `SHA-256` `document_id`s with zero personal metadata or raw PDFs redistributed.
 
 Use GitHub's **"Cite this repository"** button ([`CITATION.cff`](CITATION.cff)) or cite via BibTeX:
 
@@ -217,7 +218,7 @@ Use GitHub's **"Cite this repository"** button ([`CITATION.cff`](CITATION.cff)) 
   author  = {XLaiHuy},
   title   = {GIPS-DoRA: Generator-Invariant Provenance Subspace Guided Weight-Decomposed Low-Rank Adaptation for Sentence-Level Vietnamese AI-Text Detection and Hybrid Segmentation},
   year    = {2026},
-  url     = {https://github.com/XLaiHuy/-GIPS-DoRA},
+  url     = {https://github.com/XLaiHuy/GIPS-DoRA},
   version = {1.0.0},
   note    = {38-run benchmark over 372,545 sentences and 14 LLMs}
 }

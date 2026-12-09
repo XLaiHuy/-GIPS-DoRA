@@ -57,7 +57,22 @@ SOURCE_RESULTS_FIG_DIR = REPO_ROOT / "outputs" / "full_study_gcp" / "figures"
 PAGE_WIDTH_MM = 178.0
 PT_PER_MM = 72.0 / 25.4
 
-MATH = LatexMathRenderer()
+class _LazyMath:
+    """Defer pdflatex discovery until diagram generation actually renders LaTeX."""
+
+    def __init__(self) -> None:
+        self._instance: LatexMathRenderer | None = None
+
+    def _get(self) -> LatexMathRenderer:
+        if self._instance is None:
+            self._instance = LatexMathRenderer()
+        return self._instance
+
+    def __getattr__(self, name: str):
+        return getattr(self._get(), name)
+
+
+MATH = _LazyMath()
 
 ALL_LATEX_EXPRS = [
     # Diagram 1 (arch_01)

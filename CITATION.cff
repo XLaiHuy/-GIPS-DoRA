@@ -4,8 +4,8 @@ title: "GIPS-DoRA: Generator-Invariant Provenance Subspace Guided Weight-Decompo
 type: software
 authors:
   - alias: XLaiHuy
-repository-code: "https://github.com/XLaiHuy/-GIPS-DoRA"
-url: "https://github.com/XLaiHuy/-GIPS-DoRA"
+repository-code: "https://github.com/XLaiHuy/GIPS-DoRA"
+url: "https://github.com/XLaiHuy/GIPS-DoRA"
 license: MIT
 keywords:
   - ai-generated-text-detection

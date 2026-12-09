@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-Note on Dataset and Trained Checkpoint Licensing:
-This MIT License applies to the source code, scripts, configuration files,
-documentation, and paper figures in this Git repository. The external
-Vietnamese Academic AI-Text Provenance & Hybrid Benchmark dataset and the 35
-trained PyTorch checkpoints hosted separately on Kaggle / GitHub Releases are
-licensed strictly for non-commercial academic research under CC-BY-NC-SA-4.0.
